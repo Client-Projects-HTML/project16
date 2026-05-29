@@ -1,0 +1,611 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Reserve a Workspace | CoHub Booking Portal</title>
+  <meta name="description"
+    content="Use our real-time multi-step booking system to reserve desks, private team suites, or smart meeting rooms with catering add-ons.">
+
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <link rel="stylesheet" href="../assets/css/style.css">
+  <link rel="stylesheet" href="../assets/css/dark-mode.css">
+  <link rel="stylesheet" href="../assets/css/rtl.css">
+
+  <style>
+    /* Specific styles for multi-step progress bar */
+    .step-progress {
+      display: flex;
+      justify-content: space-between;
+      margin-bottom: var(--spacing-xl);
+      position: relative;
+    }
+
+    .step-progress::after {
+      content: '';
+      position: absolute;
+      top: 15px;
+      left: 0;
+      right: 0;
+      height: 2px;
+      background-color: var(--border-color);
+      z-index: 1;
+    }
+
+    .progress-bar-fill {
+      position: absolute;
+      top: 15px;
+      left: 0;
+      width: 0%;
+      height: 2px;
+      background-color: var(--primary);
+      z-index: 2;
+      transition: width var(--transition-normal);
+    }
+
+    .progress-step-node {
+      width: 32px;
+      height: 32px;
+      border-radius: 50%;
+      background-color: var(--bg-surface);
+      border: 2px solid var(--border-color);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 600;
+      z-index: 3;
+      transition: all var(--transition-normal);
+      font-size: 0.85rem;
+    }
+
+    .progress-step-node.active {
+      border-color: var(--primary);
+      background-color: var(--primary);
+      color: #FFFFFF;
+      box-shadow: 0 0 0 4px var(--focus-ring);
+    }
+
+    .progress-step-node.completed {
+      border-color: var(--primary);
+      background-color: var(--primary);
+      color: #FFFFFF;
+    }
+
+    .step-tab-content {
+      display: none;
+    }
+
+    .step-tab-content.active {
+      display: block;
+      animation: fadeIn var(--transition-normal);
+    }
+  </style>
+</head>
+
+<body>
+
+  <!-- --- ACCESSIBILITY SKIP LINK --- -->
+  <a href="#main-content" class="sr-only">Skip to main content</a>
+
+  <!-- --- HEADER NAVBAR --- -->
+  <header class="navbar">
+    <div class="container navbar-container">
+      <a href="index.html" class="logo-link" aria-label="CoHub Home">
+        <div class="logo-icon" aria-hidden="true">C</div>
+        <span>CoHub</span>
+      </a>
+      <nav aria-label="Main Navigation">
+        <ul class="nav-links" id="nav-links-menu">
+          <li><a href="index.html" class="nav-link">Home</a></li>
+          <li><a href="about.html" class="nav-link">About</a></li>
+          <li><a href="spaces.html" class="nav-link">Spaces</a></li>
+          <li><a href="booking.html" class="nav-link active">Book a Space</a></li>
+          <li><a href="events.html" class="nav-link">Events</a></li>
+          <li><a href="pricing.html" class="nav-link">Pricing</a></li>
+          <li><a href="community.html" class="nav-link">Community</a></li>
+          <li><a href="contact.html" class="nav-link">Contact</a></li>
+        </ul>
+      </nav>
+      <div class="nav-actions">
+        <button class="theme-toggle-btn" aria-label="Toggle dark mode" title="Switch Theme">
+          <i class="fas fa-moon" aria-hidden="true"></i>
+        </button>
+        <button class="lang-toggle-btn" aria-label="Toggle language direction" title="Switch Language/RTL">
+          <i class="fas fa-globe" aria-hidden="true"></i>
+        </button>
+        <button class="profile-toggle-btn" data-modal-target="portal-modal" aria-label="Open portal gateway"
+          title="Portal Login">
+          <i class="fas fa-user" aria-hidden="true"></i>
+        </button>
+        <button class="mobile-toggle" aria-expanded="false" aria-controls="nav-links-menu" aria-label="Toggle Menu">
+          <i class="fas fa-bars" aria-hidden="true"></i>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- --- MAIN CONTENT --- -->
+  <main id="main-content">
+
+    <section class="section-padding">
+      <div class="container" style="max-width: 750px;">
+
+        <div class="section-header">
+          <span class="section-tag">Reservation Portal</span>
+          <h1 class="section-title">Configure Your Workspace</h1>
+          <p class="section-desc">Reserve collaborative areas and meeting rooms instantly in a few simple steps.</p>
+        </div>
+
+        <div class="card card-body">
+          <!-- Step Progress Node Header -->
+          <div class="step-progress" aria-label="Booking steps progress">
+            <div class="progress-bar-fill" id="booking-progress-fill"></div>
+            <div class="progress-step-node active" data-step="1">1</div>
+            <div class="progress-step-node" data-step="2">2</div>
+            <div class="progress-step-node" data-step="3">3</div>
+            <div class="progress-step-node" data-step="4">4</div>
+          </div>
+
+          <form id="multi-step-booking-form" data-validate>
+
+            <!-- STEP 1: SPACE SELECTION -->
+            <div class="step-tab-content active" id="step-1-panel">
+              <h2 style="font-size:1.25rem; margin-bottom:var(--spacing-md);">Select Workspace Category</h2>
+              <div class="grid grid-cols-2" style="margin-bottom: var(--spacing-lg);">
+                <label class="card card-body card-hover"
+                  style="cursor: pointer; display: flex; flex-direction: row; gap: var(--spacing-md); align-items: center;">
+                  <input type="radio" name="booking-space-type" value="Hot Desk Access" checked
+                    style="width:18px; height:18px;">
+                  <div>
+                    <strong>Hot Desk Lounge</strong>
+                    <div style="font-size:0.8rem; color:var(--text-secondary);">$190 / month</div>
+                  </div>
+                </label>
+                <label class="card card-body card-hover"
+                  style="cursor: pointer; display: flex; flex-direction: row; gap: var(--spacing-md); align-items: center;">
+                  <input type="radio" name="booking-space-type" value="Dedicated Desk" style="width:18px; height:18px;">
+                  <div>
+                    <strong>Dedicated Shared Desk</strong>
+                    <div style="font-size:0.8rem; color:var(--text-secondary);">$350 / month</div>
+                  </div>
+                </label>
+                <label class="card card-body card-hover"
+                  style="cursor: pointer; display: flex; flex-direction: row; gap: var(--spacing-md); align-items: center;">
+                  <input type="radio" name="booking-space-type" value="Smart Meeting Room"
+                    style="width:18px; height:18px;">
+                  <div>
+                    <strong>Smart Meeting Room</strong>
+                    <div style="font-size:0.8rem; color:var(--text-secondary);">$45 / hour</div>
+                  </div>
+                </label>
+                <label class="card card-body card-hover"
+                  style="cursor: pointer; display: flex; flex-direction: row; gap: var(--spacing-md); align-items: center;">
+                  <input type="radio" name="booking-space-type" value="Private Office" style="width:18px; height:18px;">
+                  <div>
+                    <strong>Private Office Suite</strong>
+                    <div style="font-size:0.8rem; color:var(--text-secondary);">From $850 / month</div>
+                  </div>
+                </label>
+              </div>
+              <div style="display:flex; justify-content:flex-end;">
+                <button type="button" class="btn btn-primary next-step-btn">Next Step <i
+                    class="fas fa-chevron-right"></i></button>
+              </div>
+            </div>
+
+            <!-- STEP 2: DATE & TIME SELECTOR -->
+            <div class="step-tab-content" id="step-2-panel">
+              <h2 style="font-size:1.25rem; margin-bottom:var(--spacing-md);">Choose Date & Schedule</h2>
+              <div class="grid grid-cols-2" style="margin-bottom: var(--spacing-lg);">
+                <div class="form-group">
+                  <label for="booking-date" class="form-label">Reservation Date</label>
+                  <input type="date" id="booking-date" class="form-control" required>
+                  <span class="validation-msg"></span>
+                </div>
+                <div class="form-group">
+                  <label for="booking-time" class="form-label">Select Booking Shift</label>
+                  <select id="booking-time" class="form-control form-select" required>
+                    <option value="">Choose timeslot...</option>
+                    <option value="Morning Shift (08:00 - 13:00)">Morning Shift (08:00 - 13:00)</option>
+                    <option value="Afternoon Shift (13:00 - 18:00)">Afternoon Shift (13:00 - 18:00)</option>
+                    <option value="Full Day Access (08:00 - 18:00)">Full Day Access (08:00 - 18:00)</option>
+                    <option value="Night Owl Shift (18:00 - 23:00)">Night Owl Shift (18:00 - 23:00)</option>
+                  </select>
+                  <span class="validation-msg"></span>
+                </div>
+              </div>
+
+              <!-- Simple interactive calendar placeholder visual -->
+              <div class="map-placeholder" style="height: 180px; margin-bottom: var(--spacing-lg);">
+                <div class="map-fallback-text">
+                  <i class="far fa-calendar-alt"
+                    style="font-size: 2rem; color: var(--primary); margin-bottom: 8px;"></i>
+                  <div>Real-time Occupancy Calendar Connected</div>
+                  <span style="font-size: 0.8rem; color: var(--text-secondary);">All selected timings are fully
+                    available.</span>
+                </div>
+              </div>
+
+              <div style="display:flex; justify-content:space-between;">
+                <button type="button" class="btn btn-outline prev-step-btn"><i class="fas fa-chevron-left"></i>
+                  Back</button>
+                <button type="button" class="btn btn-primary next-step-btn">Next Step <i
+                    class="fas fa-chevron-right"></i></button>
+              </div>
+            </div>
+
+            <!-- STEP 3: WORKSPACE ADDONS -->
+            <div class="step-tab-content" id="step-3-panel">
+              <h2 style="font-size:1.25rem; margin-bottom:var(--spacing-md);">Workspace Add-ons & Amenities</h2>
+              <div class="grid grid-cols-2" style="margin-bottom: var(--spacing-lg);">
+                <label class="card card-body card-hover"
+                  style="cursor: pointer; display: flex; flex-direction: row; gap: var(--spacing-md); align-items: center;">
+                  <input type="checkbox" name="booking-addons" value="Dedicated Symmetrical IP"
+                    style="width:18px; height:18px;">
+                  <div>
+                    <strong>Dedicated IP Block</strong>
+                    <div style="font-size:0.8rem; color:var(--text-secondary);">$20 / month</div>
+                  </div>
+                </label>
+                <label class="card card-body card-hover"
+                  style="cursor: pointer; display: flex; flex-direction: row; gap: var(--spacing-md); align-items: center;">
+                  <input type="checkbox" name="booking-addons" value="Double Monitors Package"
+                    style="width:18px; height:18px;">
+                  <div>
+                    <strong>27" 4K Monitor Set</strong>
+                    <div style="font-size:0.8rem; color:var(--text-secondary);">$35 / month</div>
+                  </div>
+                </label>
+                <label class="card card-body card-hover"
+                  style="cursor: pointer; display: flex; flex-direction: row; gap: var(--spacing-md); align-items: center;">
+                  <input type="checkbox" name="booking-addons" value="Locker Storage Box"
+                    style="width:18px; height:18px;">
+                  <div>
+                    <strong>Personal Locker</strong>
+                    <div style="font-size:0.8rem; color:var(--text-secondary);">$10 / month</div>
+                  </div>
+                </label>
+                <label class="card card-body card-hover"
+                  style="cursor: pointer; display: flex; flex-direction: row; gap: var(--spacing-md); align-items: center;">
+                  <input type="checkbox" name="booking-addons" value="Premium Coffee Package"
+                    style="width:18px; height:18px;">
+                  <div>
+                    <strong>Infinite Espresso Addon</strong>
+                    <div style="font-size:0.8rem; color:var(--text-secondary);">$15 / month</div>
+                  </div>
+                </label>
+              </div>
+
+              <div style="display:flex; justify-content:space-between;">
+                <button type="button" class="btn btn-outline prev-step-btn"><i class="fas fa-chevron-left"></i>
+                  Back</button>
+                <button type="button" class="btn btn-primary next-step-btn">Next Step <i
+                    class="fas fa-chevron-right"></i></button>
+              </div>
+            </div>
+
+            <!-- STEP 4: CONFIRMATION & BILLING -->
+            <div class="step-tab-content" id="step-4-panel">
+              <h2 style="font-size:1.25rem; margin-bottom:var(--spacing-md);">Contact & Invoice Details</h2>
+              <div class="grid grid-cols-2" style="margin-bottom: var(--spacing-md);">
+                <div class="form-group">
+                  <label for="bill-fullname" class="form-label">Full Legal Name</label>
+                  <input type="text" id="bill-fullname" class="form-control" placeholder="Alex Carter" required>
+                  <span class="validation-msg"></span>
+                </div>
+                <div class="form-group">
+                  <label for="bill-email" class="form-label">Work Email Address</label>
+                  <input type="email" id="bill-email" class="form-control" placeholder="alex@startup.io" required>
+                  <span class="validation-msg"></span>
+                </div>
+              </div>
+
+              <div class="form-group" style="margin-bottom: var(--spacing-lg);">
+                <label for="bill-card" class="form-label">Payment Card Details (Placeholder Integration)</label>
+                <div style="position:relative; display:flex; align-items:center;">
+                  <input type="text" id="bill-card" class="form-control" placeholder="4111 2222 3333 4444" required
+                    style="width:100%; padding-left:2.5rem;">
+                  <i class="far fa-credit-card" style="position:absolute; left:12px; color:var(--text-muted);"></i>
+                </div>
+                <span class="validation-msg"></span>
+              </div>
+
+              <!-- Checkout Overview panel -->
+              <div
+                style="background-color: var(--bg-surface-hover); border-radius: var(--radius-md); padding: var(--spacing-md); margin-bottom: var(--spacing-lg);">
+                <h3 style="font-size:0.95rem; margin-bottom:var(--spacing-sm);">Summary Details</h3>
+                <div
+                  style="display:flex; justify-content:space-between; font-size:0.875rem; color:var(--text-secondary); margin-bottom:4px;">
+                  <span>Category Selection</span>
+                  <span id="summary-category-val">Hot Desk Access</span>
+                </div>
+                <div
+                  style="display:flex; justify-content:space-between; font-size:0.875rem; color:var(--text-secondary); margin-bottom:4px;">
+                  <span>Scheduled Date & Time</span>
+                  <span id="summary-datetime-val">None selected</span>
+                </div>
+                <hr style="border-color:var(--border-color); margin: var(--spacing-sm) 0;">
+                <div style="display:flex; justify-content:space-between; font-weight:700; font-size:1.05rem;">
+                  <span>Estimated Total</span>
+                  <span id="summary-total-val">$190.00</span>
+                </div>
+              </div>
+
+              <div style="display:flex; justify-content:space-between;">
+                <button type="button" class="btn btn-outline prev-step-btn"><i class="fas fa-chevron-left"></i>
+                  Back</button>
+                <button type="submit" class="btn btn-primary" id="btn-submit-booking">Complete Reservation</button>
+              </div>
+            </div>
+
+          </form>
+
+          <!-- STEP 5: MOCK SUCCESS CONTAINER -->
+          <div id="booking-success-message" style="display: none; text-align: center; padding: var(--spacing-xl) 0;">
+            <div
+              style="width:64px; height:64px; border-radius:50%; background-color:var(--success-light); color:var(--success); display:flex; align-items:center; justify-content:center; font-size:2rem; margin:0 auto var(--spacing-md) auto;">
+              <i class="fas fa-check"></i>
+            </div>
+            <h2 style="font-size:1.75rem; margin-bottom:var(--spacing-sm);">Reservation Confirmed!</h2>
+            <p style="color:var(--text-secondary); max-width:500px; margin:0 auto var(--spacing-lg) auto;">
+              Your workspace reservation was successfully registered in the system. An access passcode with building map
+              orientation has been sent to your email.
+            </p>
+            <div style="display:flex; justify-content:center; gap:var(--spacing-md);">
+              <a href="dashboard.html" class="btn btn-primary">Go to Member Portal</a>
+              <a href="index.html" class="btn btn-outline">Return Home</a>
+            </div>
+          </div>
+
+        </div>
+
+      </div>
+    </section>
+
+  </main>
+
+  <!-- --- FOOTER LAYOUT --- -->
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-logo">
+          <a href="index.html" class="footer-logo-text">CoHub</a>
+          <p>Premium flexible workspace and incubators for SaaS developers, scaling startups, and remote teams.</p>
+          <div style="display: flex; gap: var(--spacing-md); font-size: 1.2rem;">
+            <a href="#" aria-label="Twitter"><i class="fab fa-twitter"></i></a>
+            <a href="#" aria-label="Github"><i class="fab fa-github"></i></a>
+            <a href="#" aria-label="Linkedin"><i class="fab fa-linkedin"></i></a>
+          </div>
+        </div>
+        <div>
+          <h4 style="margin-bottom: var(--spacing-md);">Workspace</h4>
+          <ul class="footer-links">
+            <li><a href="spaces.html">Hot Desks</a></li>
+            <li><a href="spaces.html">Dedicated Offices</a></li>
+            <li><a href="spaces.html">Meeting Spaces</a></li>
+            <li><a href="booking.html">Instant Booking</a></li>
+          </ul>
+        </div>
+        <div>
+          <h4 style="margin-bottom: var(--spacing-md);">Ecosystem</h4>
+          <ul class="footer-links">
+            <li><a href="community.html">Member Startups</a></li>
+            <li><a href="events.html">Networking Events</a></li>
+            <li><a href="pricing.html">Membership Plans</a></li>
+            <li><a href="faq.html">Support FAQ</a></li>
+          </ul>
+        </div>
+        <div>
+          <h4 style="margin-bottom: var(--spacing-md);">Resources</h4>
+          <ul class="footer-links">
+            <li><a href="blog.html">Business Insights</a></li>
+            <li><a href="about.html">About Team</a></li>
+            <li><a href="contact.html">Contact Us</a></li>
+            <li><a href="coming-soon.html">Launching Soon</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <p>&copy; 2026 CoHub Inc. All rights reserved. | <a href="https://www.abhivorn.com/" target="_blank" class="footer-developed-link">Developed by Abhivorn Technologies</a></p>
+        <div style="display: flex; gap: var(--spacing-md);">
+          <a href="404.html" style="font-size: 0.85rem;">Privacy Policy</a>
+          <a href="404.html" style="font-size: 0.85rem;">Terms of Service</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <script src="../assets/js/main.js"></script>
+
+  <!-- Step machine logic script -->
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      const form = document.getElementById('multi-step-booking-form');
+      const nodes = document.querySelectorAll('.progress-step-node');
+      const fillBar = document.getElementById('booking-progress-fill');
+      const successPanel = document.getElementById('booking-success-message');
+
+      let currentStep = 1;
+
+      // Handle next step triggers
+      document.querySelectorAll('.next-step-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          if (validateCurrentStep(currentStep)) {
+            goToStep(currentStep + 1);
+          }
+        });
+      });
+
+      // Handle back step triggers
+      document.querySelectorAll('.prev-step-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          goToStep(currentStep - 1);
+        });
+      });
+
+      function goToStep(step) {
+        document.getElementById(`step-${currentStep}-panel`).classList.remove('active');
+        document.getElementById(`step-${step}-panel`).classList.add('active');
+
+        nodes[currentStep - 1].classList.remove('active');
+        if (step > currentStep) {
+          nodes[currentStep - 1].classList.add('completed');
+        } else {
+          nodes[step - 1].classList.remove('completed');
+        }
+
+        nodes[step - 1].classList.add('active');
+
+        // Update fill bar
+        const fillPercentage = ((step - 1) / (nodes.length - 1)) * 100;
+        fillBar.style.width = fillPercentage + '%';
+
+        currentStep = step;
+
+        if (step === 4) {
+          updateSummary();
+        }
+      }
+
+      function validateCurrentStep(step) {
+        const panel = document.getElementById(`step-${step}-panel`);
+        const inputs = panel.querySelectorAll('input, select');
+        let stepValid = true;
+
+        inputs.forEach(input => {
+          const errorMsg = input.parentElement.querySelector('.validation-msg');
+          input.classList.remove('error');
+          if (errorMsg) errorMsg.classList.remove('visible');
+
+          if (input.hasAttribute('required') && !input.value.trim()) {
+            stepValid = false;
+            input.classList.add('error');
+            if (errorMsg) {
+              errorMsg.innerText = 'Please complete this field.';
+              errorMsg.classList.add('visible');
+            }
+          }
+        });
+
+        return stepValid;
+      }
+
+      function updateSummary() {
+        const spaceVal = document.querySelector('input[name="booking-space-type"]:checked').value;
+        const dateVal = document.getElementById('booking-date').value;
+        const timeVal = document.getElementById('booking-time').value;
+
+        document.getElementById('summary-category-val').innerText = spaceVal;
+        document.getElementById('summary-datetime-val').innerText = `${dateVal || 'Not selected'} (${timeVal || ''})`;
+
+        let price = 190.00;
+        if (spaceVal === 'Dedicated Desk') price = 350.00;
+        if (spaceVal === 'Smart Meeting Room') price = 45.00;
+        if (spaceVal === 'Private Office') price = 850.00;
+
+        document.getElementById('summary-total-val').innerText = `$${price.toFixed(2)}`;
+      }
+
+      // Final submit event
+      form.addEventListener('submit', (e) => {
+        e.preventDefault();
+
+        if (validateCurrentStep(4)) {
+          // Hide form & steps
+          form.style.display = 'none';
+          document.querySelector('.step-progress').style.display = 'none';
+
+          // Show success message
+          successPanel.style.display = 'block';
+        }
+      });
+    });
+  </script>
+  <!-- --- PORTAL LOGIN MODAL --- -->
+  <div class="modal" id="portal-modal" role="dialog" aria-modal="true" aria-labelledby="portal-modal-title">
+    <div class="modal-backdrop"></div>
+    <div class="modal-content"
+      style="max-width: 420px; padding: var(--spacing-xl); position: relative; border-radius: var(--radius-xl);">
+      <button class="modal-close" data-modal-close aria-label="Close modal"
+        style="position: absolute; top: 16px; right: 16px;">&times;</button>
+
+      <div style="text-align: center; margin-bottom: var(--spacing-lg);">
+        <div
+          style="width: 50px; height: 50px; border-radius: var(--radius-md); background: linear-gradient(135deg, var(--primary), var(--accent)); color: #FFF; display: inline-flex; align-items: center; justify-content: center; font-size: 1.5rem; font-weight: 800; margin-bottom: var(--spacing-sm);">
+          C</div>
+        <h2 id="portal-modal-title" style="font-size: 1.5rem; font-weight: 700;">Welcome to CoHub Portal</h2>
+        <p style="color: var(--text-secondary); font-size: 0.875rem;">Log in to access your co-working space dashboard.
+        </p>
+      </div>
+
+      <form id="portal-login-form" onsubmit="event.preventDefault();">
+        <div class="form-group" style="margin-bottom: var(--spacing-md);">
+          <label for="login-email" class="form-label">Email Address</label>
+          <div style="position: relative; display: flex; align-items: center;">
+            <input type="email" id="login-email" class="form-control" required placeholder="name@company.com"
+              style="width: 100%; padding-left: 2.5rem; height: 44px;">
+            <i class="far fa-envelope" style="position: absolute; left: 12px; color: var(--text-muted);"></i>
+          </div>
+        </div>
+
+        <div class="form-group" style="margin-bottom: var(--spacing-md);">
+          <label for="login-password" class="form-label">Password</label>
+          <div style="position: relative; display: flex; align-items: center;">
+            <input type="password" id="login-password" class="form-control" required placeholder="••••••••"
+              style="width: 100%; padding-left: 2.5rem; height: 44px;">
+            <i class="far fa-lock" style="position: absolute; left: 12px; color: var(--text-muted);"></i>
+          </div>
+        </div>
+
+        <div
+          style="display: flex; justify-content: space-between; align-items: center; font-size: 0.85rem; margin-bottom: var(--spacing-lg);">
+          <label style="display: flex; align-items: center; gap: 6px; cursor: pointer; color: var(--text-secondary);">
+            <input type="checkbox" style="width: 16px; height: 16px;"> Remember me
+          </label>
+          <a href="#" style="color: var(--primary); font-weight: 500;">Forgot Password?</a>
+        </div>
+
+        <div style="display: flex; flex-direction: column; gap: var(--spacing-sm);">
+          <button type="button" id="login-btn-user" onclick="triggerPortalLogin('user')" class="btn btn-primary"
+            style="width: 100%; justify-content: center; height: 44px;">
+            <i class="fas fa-user" style="margin-right: 8px;"></i> Log In as Member
+          </button>
+          <button type="button" id="login-btn-admin" onclick="triggerPortalLogin('admin')" class="btn btn-outline"
+            style="width: 100%; justify-content: center; height: 44px; border: 1px solid var(--border-color);">
+            <i class="fas fa-user-shield" style="margin-right: 8px;"></i> Log In as Admin
+          </button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <script>
+    if (typeof triggerPortalLogin === 'undefined') {
+      function triggerPortalLogin(role) {
+        const emailInput = document.getElementById('login-email');
+        const passInput = document.getElementById('login-password');
+        if (role === 'admin') {
+          emailInput.value = 'admin@cohub.io';
+          passInput.value = 'admin123';
+        } else {
+          emailInput.value = 'alex@nova-checkout.io';
+          passInput.value = 'alex123';
+        }
+
+        const btn = document.getElementById(`login-btn-${role}`);
+        btn.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Authenticating...';
+        btn.disabled = true;
+
+        setTimeout(() => {
+          window.location.href = `dashboard.html?role=${role}`;
+        }, 600);
+      }
+    }
+  </script>
+
+
+
+</body>
+
+</html>

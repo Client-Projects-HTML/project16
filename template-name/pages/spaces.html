@@ -1,0 +1,368 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Workspaces & Private Offices | CoHub</title>
+  <meta name="description" content="Browse our diverse array of premium workspaces, including collaborative hot desks, permanent dedicated desks, private office suites, and smart meeting spaces.">
+  
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <link rel="stylesheet" href="../assets/css/style.css">
+  <link rel="stylesheet" href="../assets/css/dark-mode.css">
+  <link rel="stylesheet" href="../assets/css/rtl.css">
+</head>
+<body>
+
+  <!-- --- ACCESSIBILITY SKIP LINK --- -->
+  <a href="#main-content" class="sr-only">Skip to main content</a>
+
+  <!-- --- HEADER NAVBAR --- -->
+  <header class="navbar">
+    <div class="container navbar-container">
+      <a href="index.html" class="logo-link" aria-label="CoHub Home">
+        <div class="logo-icon" aria-hidden="true">C</div>
+        <span>CoHub</span>
+      </a>
+      <nav aria-label="Main Navigation">
+        <ul class="nav-links" id="nav-links-menu">
+          <li><a href="index.html" class="nav-link">Home</a></li>
+          <li><a href="about.html" class="nav-link">About</a></li>
+          <li><a href="spaces.html" class="nav-link active">Spaces</a></li>
+          <li><a href="booking.html" class="nav-link">Book a Space</a></li>
+          <li><a href="events.html" class="nav-link">Events</a></li>
+          <li><a href="pricing.html" class="nav-link">Pricing</a></li>
+          <li><a href="community.html" class="nav-link">Community</a></li>
+          <li><a href="contact.html" class="nav-link">Contact</a></li>
+        </ul>
+      </nav>
+      <div class="nav-actions">
+        <button class="theme-toggle-btn" aria-label="Toggle dark mode" title="Switch Theme">
+          <i class="fas fa-moon" aria-hidden="true"></i>
+        </button>
+        <button class="lang-toggle-btn" aria-label="Toggle language direction" title="Switch Language/RTL">
+          <i class="fas fa-globe" aria-hidden="true"></i>
+        </button>
+                        <button class="profile-toggle-btn" data-modal-target="portal-modal" aria-label="Open portal gateway" title="Portal Login">
+          <i class="fas fa-user" aria-hidden="true"></i>
+        </button>
+        <button class="mobile-toggle" aria-expanded="false" aria-controls="nav-links-menu" aria-label="Toggle Menu">
+          <i class="fas fa-bars" aria-hidden="true"></i>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- --- MAIN CONTENT --- -->
+  <main id="main-content">
+
+    <!-- Hero Header -->
+    <section class="section-padding" style="background: radial-gradient(circle at top right, rgba(79, 70, 229, 0.05), transparent 45%);">
+      <div class="container" style="text-align: center; max-width: 800px;">
+        <span class="section-tag">Workspace Directory</span>
+        <h1 class="hero-title" style="font-size: 3rem; margin-bottom: var(--spacing-sm);">Designed for Every Working Configuration</h1>
+        <p class="hero-subtitle" style="margin-left: auto; margin-right: auto;">
+          Whether you need a dynamic hot desk for daily work, a smart conference room for pitch meetings, or private suites to host scaling team branches, we have you covered.
+        </p>
+      </div>
+    </section>
+
+    <!-- Spaces Catalog Grid -->
+    <section class="section-padding" aria-label="Available space options">
+      <div class="container">
+        <div class="grid grid-cols-3">
+          
+          <!-- Desk Option 1 -->
+          <article class="card card-hover">
+            <div class="card-img-wrapper">
+              <span class="card-tag">Hot Desk</span>
+              <img src="https://images.unsplash.com/photo-1527192491265-7e15c55b1ed2?auto=format&fit=crop&w=500&q=80" srcset="https://images.unsplash.com/photo-1527192491265-7e15c55b1ed2?auto=format&fit=crop&w=300&q=80 300w, https://images.unsplash.com/photo-1527192491265-7e15c55b1ed2?auto=format&fit=crop&w=500&q=80 500w" sizes="(max-width: 639px) 300px, 500px" alt="Comfortable wooden desks with desk lamps in shared space" loading="lazy">
+            </div>
+            <div class="card-body">
+              <h2 class="card-title">Hot Desk Access</h2>
+              <p class="card-text">Find inspiration in open-plan seating zones. Move around to different zones daily. High connectivity included.</p>
+              <div style="display: flex; gap: var(--spacing-md); font-size: 0.85rem; color: var(--text-secondary); margin-bottom: var(--spacing-md);">
+                <span><i class="fas fa-user"></i> 1 Person</span>
+                <span><i class="fas fa-clock"></i> 24/7 Access (Member)</span>
+              </div>
+              <div style="display: flex; align-items: center; justify-content: space-between;">
+                <span style="font-weight: 700; font-size: 1.15rem; color: var(--primary);">$190<span style="font-size:0.8rem; font-weight:400; color:var(--text-secondary);">/mo</span></span>
+                <a href="booking.html" class="btn btn-sm btn-primary">Book Now</a>
+              </div>
+            </div>
+          </article>
+
+          <!-- Desk Option 2 -->
+          <article class="card card-hover">
+            <div class="card-img-wrapper">
+              <span class="card-tag">Dedicated Desk</span>
+              <img src="https://images.unsplash.com/photo-1518455027359-f3f8164ba6bd?auto=format&fit=crop&w=500&q=80" srcset="https://images.unsplash.com/photo-1518455027359-f3f8164ba6bd?auto=format&fit=crop&w=300&q=80 300w, https://images.unsplash.com/photo-1518455027359-f3f8164ba6bd?auto=format&fit=crop&w=500&q=80 500w" sizes="(max-width: 639px) 300px, 500px" alt="Reserved desk setup with monitor, desktop lamp and storage drawer" loading="lazy">
+            </div>
+            <div class="card-body">
+              <h2 class="card-title">Dedicated Desk</h2>
+              <p class="card-text">Your own permanent desk in a locked, secure office shared with other builders. Set up your personal monitors.</p>
+              <div style="display: flex; gap: var(--spacing-md); font-size: 0.85rem; color: var(--text-secondary); margin-bottom: var(--spacing-md);">
+                <span><i class="fas fa-user"></i> 1 Person</span>
+                <span><i class="fas fa-lock"></i> Locked Storage drawer</span>
+              </div>
+              <div style="display: flex; align-items: center; justify-content: space-between;">
+                <span style="font-weight: 700; font-size: 1.15rem; color: var(--primary);">$350<span style="font-size:0.8rem; font-weight:400; color:var(--text-secondary);">/mo</span></span>
+                <a href="booking.html" class="btn btn-sm btn-primary">Book Now</a>
+              </div>
+            </div>
+          </article>
+
+          <!-- Office Option 3 -->
+          <article class="card card-hover">
+            <div class="card-img-wrapper">
+              <span class="card-tag">Private Office</span>
+              <img src="https://images.unsplash.com/photo-1497366811353-6870744d04b2?auto=format&fit=crop&w=500&q=80" srcset="https://images.unsplash.com/photo-1497366811353-6870744d04b2?auto=format&fit=crop&w=300&q=80 300w, https://images.unsplash.com/photo-1497366811353-6870744d04b2?auto=format&fit=crop&w=500&q=80 500w" sizes="(max-width: 639px) 300px, 500px" alt="Modern glass enclosed office with multi-desk layouts" loading="lazy">
+            </div>
+            <div class="card-body">
+              <h2 class="card-title">Private Team Suite</h2>
+              <p class="card-text">Fully furnished glass offices designed for teams from 2 to 30. Secure biometric entry, private conference options.</p>
+              <div style="display: flex; gap: var(--spacing-md); font-size: 0.85rem; color: var(--text-secondary); margin-bottom: var(--spacing-md);">
+                <span><i class="fas fa-users"></i> 2 - 30+ People</span>
+                <span><i class="fas fa-building"></i> Soundproofed walls</span>
+              </div>
+              <div style="display: flex; align-items: center; justify-content: space-between;">
+                <span style="font-weight: 700; font-size: 1.15rem; color: var(--primary);">From $850<span style="font-size:0.8rem; font-weight:400; color:var(--text-secondary);">/mo</span></span>
+                <a href="booking.html" class="btn btn-sm btn-primary">Book Now</a>
+              </div>
+            </div>
+          </article>
+
+          <!-- Meeting Room Option 4 -->
+          <article class="card card-hover">
+            <div class="card-img-wrapper">
+              <span class="card-tag">Meeting Room</span>
+              <img src="https://images.unsplash.com/photo-1497366216548-37526070297c?auto=format&fit=crop&w=500&q=80" srcset="https://images.unsplash.com/photo-1497366216548-37526070297c?auto=format&fit=crop&w=300&q=80 300w, https://images.unsplash.com/photo-1497366216548-37526070297c?auto=format&fit=crop&w=500&q=80 500w" sizes="(max-width: 639px) 300px, 500px" alt="Boardroom setup with TV and AV equipment" loading="lazy">
+            </div>
+            <div class="card-body">
+              <h2 class="card-title">Smart Meeting Room</h2>
+              <p class="card-text">Equipped with 4K display monitors, smart cameras, interactive whiteboard panels, and conference speaker rigs.</p>
+              <div style="display: flex; gap: var(--spacing-md); font-size: 0.85rem; color: var(--text-secondary); margin-bottom: var(--spacing-md);">
+                <span><i class="fas fa-users"></i> 4 - 16 People</span>
+                <span><i class="fas fa-video"></i> Full AV System</span>
+              </div>
+              <div style="display: flex; align-items: center; justify-content: space-between;">
+                <span style="font-weight: 700; font-size: 1.15rem; color: var(--primary);">$45<span style="font-size:0.8rem; font-weight:400; color:var(--text-secondary);">/hr</span></span>
+                <a href="booking.html" class="btn btn-sm btn-primary">Book Now</a>
+              </div>
+            </div>
+          </article>
+
+          <!-- Virtual Office Option 5 -->
+          <article class="card card-hover">
+            <div class="card-img-wrapper">
+              <span class="card-tag">Virtual Office</span>
+              <img src="https://images.unsplash.com/photo-1596524430615-b46475ddff6e?auto=format&fit=crop&w=500&q=80" srcset="https://images.unsplash.com/photo-1596524430615-b46475ddff6e?auto=format&fit=crop&w=300&q=80 300w, https://images.unsplash.com/photo-1596524430615-b46475ddff6e?auto=format&fit=crop&w=500&q=80 500w" sizes="(max-width: 639px) 300px, 500px" alt="Receptionist handling business mail in front desk" loading="lazy">
+            </div>
+            <div class="card-body">
+              <h2 class="card-title">Virtual Office Address</h2>
+              <p class="card-text">Establish your business presence in a premium central commercial district. Includes mail forwarding & scanning services.</p>
+              <div style="display: flex; gap: var(--spacing-md); font-size: 0.85rem; color: var(--text-secondary); margin-bottom: var(--spacing-md);">
+                <span><i class="fas fa-envelope"></i> Mail Handling</span>
+                <span><i class="fas fa-phone"></i> Local business number</span>
+              </div>
+              <div style="display: flex; align-items: center; justify-content: space-between;">
+                <span style="font-weight: 700; font-size: 1.15rem; color: var(--primary);">$75<span style="font-size:0.8rem; font-weight:400; color:var(--text-secondary);">/mo</span></span>
+                <a href="booking.html" class="btn btn-sm btn-primary">Book Now</a>
+              </div>
+            </div>
+          </article>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- Workspace comparison cards matrix -->
+    <section class="section-padding" style="background-color: var(--bg-surface);" aria-labelledby="comparison-heading">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-tag">Comparison Matrix</span>
+          <h2 class="section-title" id="comparison-heading">Find the Perfect Fit for Your Team</h2>
+        </div>
+        
+        <div class="table-container">
+          <table class="table table-hover">
+            <thead>
+              <tr>
+                <th scope="col">Features</th>
+                <th scope="col">Hot Desk</th>
+                <th scope="col">Dedicated Desk</th>
+                <th scope="col">Private Office</th>
+                <th scope="col">Virtual Office</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>24/7 Building Access</strong></td>
+                <td data-label="Hot Desk"><i class="fas fa-check" style="color:var(--success);"></i></td>
+                <td data-label="Dedicated Desk"><i class="fas fa-check" style="color:var(--success);"></i></td>
+                <td data-label="Private Office"><i class="fas fa-check" style="color:var(--success);"></i></td>
+                <td data-label="Virtual Office"><i class="fas fa-times" style="color:var(--danger);"></i></td>
+              </tr>
+              <tr>
+                <td><strong>Incubator Pitch Nights</strong></td>
+                <td data-label="Hot Desk">Optional RSVP</td>
+                <td data-label="Dedicated Desk">Included Free</td>
+                <td data-label="Private Office">Included Free</td>
+                <td data-label="Virtual Office">Optional RSVP</td>
+              </tr>
+              <tr>
+                <td><strong>Conference Room Credits</strong></td>
+                <td data-label="Hot Desk">2 Credits / Mo</td>
+                <td data-label="Dedicated Desk">5 Credits / Mo</td>
+                <td data-label="Private Office">Unlimited (Priority)</td>
+                <td data-label="Virtual Office">Discounted rates</td>
+              </tr>
+              <tr>
+                <td><strong>Mailing Address Service</strong></td>
+                <td data-label="Hot Desk">Additional Fee</td>
+                <td data-label="Dedicated Desk">Included Free</td>
+                <td data-label="Private Office">Included Free</td>
+                <td data-label="Virtual Office">Included Free</td>
+              </tr>
+              <tr>
+                <td><strong>Monitors Allowed</strong></td>
+                <td data-label="Hot Desk"><i class="fas fa-times" style="color:var(--danger);"></i></td>
+                <td data-label="Dedicated Desk"><i class="fas fa-check" style="color:var(--success);"></i> (Can leave setup)</td>
+                <td data-label="Private Office"><i class="fas fa-check" style="color:var(--success);"></i> (Full custom)</td>
+                <td data-label="Virtual Office"><i class="fas fa-times" style="color:var(--danger);"></i></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- --- FOOTER LAYOUT --- -->
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-logo">
+          <a href="index.html" class="footer-logo-text">CoHub</a>
+          <p>Premium flexible workspace and incubators for SaaS developers, scaling startups, and remote teams.</p>
+          <div style="display: flex; gap: var(--spacing-md); font-size: 1.2rem;">
+            <a href="#" aria-label="Twitter"><i class="fab fa-twitter"></i></a>
+            <a href="#" aria-label="Github"><i class="fab fa-github"></i></a>
+            <a href="#" aria-label="Linkedin"><i class="fab fa-linkedin"></i></a>
+          </div>
+        </div>
+        <div>
+          <h4 style="margin-bottom: var(--spacing-md);">Workspace</h4>
+          <ul class="footer-links">
+            <li><a href="spaces.html">Hot Desks</a></li>
+            <li><a href="spaces.html">Dedicated Offices</a></li>
+            <li><a href="spaces.html">Meeting Spaces</a></li>
+            <li><a href="booking.html">Instant Booking</a></li>
+          </ul>
+        </div>
+        <div>
+          <h4 style="margin-bottom: var(--spacing-md);">Ecosystem</h4>
+          <ul class="footer-links">
+            <li><a href="community.html">Member Startups</a></li>
+            <li><a href="events.html">Networking Events</a></li>
+            <li><a href="pricing.html">Membership Plans</a></li>
+            <li><a href="faq.html">Support FAQ</a></li>
+          </ul>
+        </div>
+        <div>
+          <h4 style="margin-bottom: var(--spacing-md);">Resources</h4>
+          <ul class="footer-links">
+            <li><a href="blog.html">Business Insights</a></li>
+            <li><a href="about.html">About Team</a></li>
+            <li><a href="contact.html">Contact Us</a></li>
+            <li><a href="coming-soon.html">Launching Soon</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <p>&copy; 2026 CoHub Inc. All rights reserved. | <a href="https://www.abhivorn.com/" target="_blank" class="footer-developed-link">Developed by Abhivorn Technologies</a></p>
+        <div style="display: flex; gap: var(--spacing-md);">
+          <a href="404.html" style="font-size: 0.85rem;">Privacy Policy</a>
+          <a href="404.html" style="font-size: 0.85rem;">Terms of Service</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <script src="../assets/js/main.js"></script>
+  <!-- --- PORTAL LOGIN MODAL --- -->
+  <div class="modal" id="portal-modal" role="dialog" aria-modal="true" aria-labelledby="portal-modal-title">
+    <div class="modal-backdrop"></div>
+    <div class="modal-content" style="max-width: 420px; padding: var(--spacing-xl); position: relative; border-radius: var(--radius-xl);">
+      <button class="modal-close" data-modal-close aria-label="Close modal" style="position: absolute; top: 16px; right: 16px;">&times;</button>
+      
+      <div style="text-align: center; margin-bottom: var(--spacing-lg);">
+        <div style="width: 50px; height: 50px; border-radius: var(--radius-md); background: linear-gradient(135deg, var(--primary), var(--accent)); color: #FFF; display: inline-flex; align-items: center; justify-content: center; font-size: 1.5rem; font-weight: 800; margin-bottom: var(--spacing-sm);">C</div>
+        <h2 id="portal-modal-title" style="font-size: 1.5rem; font-weight: 700;">Welcome to CoHub Portal</h2>
+        <p style="color: var(--text-secondary); font-size: 0.875rem;">Log in to access your co-working space dashboard.</p>
+      </div>
+
+      <form id="portal-login-form" onsubmit="event.preventDefault();">
+        <div class="form-group" style="margin-bottom: var(--spacing-md);">
+          <label for="login-email" class="form-label">Email Address</label>
+          <div style="position: relative; display: flex; align-items: center;">
+            <input type="email" id="login-email" class="form-control" required placeholder="name@company.com" style="width: 100%; padding-left: 2.5rem; height: 44px;">
+            <i class="far fa-envelope" style="position: absolute; left: 12px; color: var(--text-muted);"></i>
+          </div>
+        </div>
+
+        <div class="form-group" style="margin-bottom: var(--spacing-md);">
+          <label for="login-password" class="form-label">Password</label>
+          <div style="position: relative; display: flex; align-items: center;">
+            <input type="password" id="login-password" class="form-control" required placeholder="••••••••" style="width: 100%; padding-left: 2.5rem; height: 44px;">
+            <i class="far fa-lock" style="position: absolute; left: 12px; color: var(--text-muted);"></i>
+          </div>
+        </div>
+
+        <div style="display: flex; justify-content: space-between; align-items: center; font-size: 0.85rem; margin-bottom: var(--spacing-lg);">
+          <label style="display: flex; align-items: center; gap: 6px; cursor: pointer; color: var(--text-secondary);">
+            <input type="checkbox" style="width: 16px; height: 16px;"> Remember me
+          </label>
+          <a href="#" style="color: var(--primary); font-weight: 500;">Forgot Password?</a>
+        </div>
+
+        <div style="display: flex; flex-direction: column; gap: var(--spacing-sm);">
+          <button type="button" id="login-btn-user" onclick="triggerPortalLogin('user')" class="btn btn-primary" style="width: 100%; justify-content: center; height: 44px;">
+            <i class="fas fa-user" style="margin-right: 8px;"></i> Log In as Member
+          </button>
+          <button type="button" id="login-btn-admin" onclick="triggerPortalLogin('admin')" class="btn btn-outline" style="width: 100%; justify-content: center; height: 44px; border: 1px solid var(--border-color);">
+            <i class="fas fa-user-shield" style="margin-right: 8px;"></i> Log In as Admin
+          </button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <script>
+    if (typeof triggerPortalLogin === 'undefined') {
+      function triggerPortalLogin(role) {
+        const emailInput = document.getElementById('login-email');
+        const passInput = document.getElementById('login-password');
+        if (role === 'admin') {
+          emailInput.value = 'admin@cohub.io';
+          passInput.value = 'admin123';
+        } else {
+          emailInput.value = 'alex@nova-checkout.io';
+          passInput.value = 'alex123';
+        }
+        
+        const btn = document.getElementById(`login-btn-${role}`);
+        btn.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Authenticating...';
+        btn.disabled = true;
+        
+        setTimeout(() => {
+          window.location.href = `dashboard.html?role=${role}`;
+        }, 600);
+      }
+    }
+  </script>
+
+  
+
+</body>
+</html>

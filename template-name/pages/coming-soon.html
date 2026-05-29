@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Launching Soon | CoHub Incubators Seattle</title>
+  <meta name="description" content="We are opening a new flagship incubator hub in Seattle. Subscribe for membership pre-registrations and launch party invites.">
+  
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <link rel="stylesheet" href="../assets/css/style.css">
+  <link rel="stylesheet" href="../assets/css/dark-mode.css">
+  <link rel="stylesheet" href="../assets/css/rtl.css">
+</head>
+<body>
+
+  <!-- --- MAIN CONTENT --- -->
+  <main id="main-content" style="display:flex; align-items:center; justify-content:center; min-height:100vh; text-align:center; padding:var(--spacing-lg);">
+    
+    <div class="card card-body" style="max-width:650px; border-color:var(--border-color); box-shadow:var(--shadow-xl); padding:var(--spacing-2xl);">
+      <span class="section-tag">Expansion Teaser</span>
+      <h1 style="font-size:2.25rem; margin-bottom:var(--spacing-sm);">CoHub Seattle Flagship Launch</h1>
+      <p style="color:var(--text-secondary); margin-bottom:var(--spacing-xl);">
+        We are configuring a new 5-floor tech incubator tower in Downtown Seattle. Sign up for early desk pre-orders.
+      </p>
+
+      <!-- Dynamic countdown timers -->
+      <div style="display:flex; justify-content:center; gap:var(--spacing-md); margin-bottom:var(--spacing-2xl);">
+        <div style="background-color:var(--bg-surface-hover); border-radius:var(--radius-md); width:75px; padding:12px 6px;">
+          <div id="cd-days" style="font-size:1.75rem; font-weight:700; color:var(--primary);">00</div>
+          <span style="font-size:0.75rem; text-transform:uppercase; color:var(--text-secondary);">Days</span>
+        </div>
+        <div style="background-color:var(--bg-surface-hover); border-radius:var(--radius-md); width:75px; padding:12px 6px;">
+          <div id="cd-hours" style="font-size:1.75rem; font-weight:700; color:var(--primary);">00</div>
+          <span style="font-size:0.75rem; text-transform:uppercase; color:var(--text-secondary);">Hours</span>
+        </div>
+        <div style="background-color:var(--bg-surface-hover); border-radius:var(--radius-md); width:75px; padding:12px 6px;">
+          <div id="cd-minutes" style="font-size:1.75rem; font-weight:700; color:var(--primary);">00</div>
+          <span style="font-size:0.75rem; text-transform:uppercase; color:var(--text-secondary);">Mins</span>
+        </div>
+        <div style="background-color:var(--bg-surface-hover); border-radius:var(--radius-md); width:75px; padding:12px 6px;">
+          <div id="cd-seconds" style="font-size:1.75rem; font-weight:700; color:var(--primary);">00</div>
+          <span style="font-size:0.75rem; text-transform:uppercase; color:var(--text-secondary);">Secs</span>
+        </div>
+      </div>
+
+      <form data-validate style="max-width: 500px; margin: 0 auto;">
+        <div class="form-group" style="margin-bottom:var(--spacing-md);">
+          <label for="interest-email" class="sr-only">Work Email</label>
+          <input type="email" id="interest-email" class="form-control" placeholder="Enter your work email address..." required style="height:50px; text-align:center;">
+          <span class="validation-msg"></span>
+        </div>
+        
+        <div class="success-message" style="display:none; color:var(--success); font-size:0.875rem; text-align:center; padding:10px 0; margin-bottom:10px;">
+          <i class="fas fa-check-circle"></i> Added to launch list! We will contact you soon.
+        </div>
+
+        <button type="submit" class="btn btn-primary" style="width:100%;">Pre-Register Interest</button>
+      </form>
+      
+      <div style="margin-top:var(--spacing-xl);">
+        <a href="index.html" class="btn btn-sm btn-outline"><i class="fas fa-arrow-left"></i> Return Home</a>
+      </div>
+    </div>
+
+  </main>
+
+  <script src="../assets/js/main.js"></script>
+  
+  <!-- Live Countdown Timer Calculation -->
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      // Launch is exactly 64 days from current date
+      const launchDate = new Date();
+      launchDate.setDate(launchDate.getDate() + 64);
+      launchDate.setHours(9, 0, 0, 0);
+
+      const daysNode = document.getElementById('cd-days');
+      const hoursNode = document.getElementById('cd-hours');
+      const minsNode = document.getElementById('cd-minutes');
+      const secsNode = document.getElementById('cd-seconds');
+
+      function updateClock() {
+        const total = Date.parse(launchDate) - Date.parse(new Date());
+        
+        if (total <= 0) {
+          clearInterval(timeinterval);
+          return;
+        }
+
+        const seconds = Math.floor((total / 1000) % 60);
+        const minutes = Math.floor((total / 1000 / 60) % 60);
+        const hours = Math.floor((total / (1000 * 60 * 60)) % 24);
+        const days = Math.floor(total / (1000 * 60 * 60 * 24));
+
+        if (daysNode) daysNode.innerText = ('0' + days).slice(-2);
+        if (hoursNode) hoursNode.innerText = ('0' + hours).slice(-2);
+        if (minsNode) minsNode.innerText = ('0' + minutes).slice(-2);
+        if (secsNode) secsNode.innerText = ('0' + seconds).slice(-2);
+      }
+
+      updateClock();
+      const timeinterval = setInterval(updateClock, 1000);
+    });
+  </script>
+</body>
+</html>

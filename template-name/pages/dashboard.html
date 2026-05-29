@@ -1,0 +1,508 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Member Portal & Console | CoHub Dashboard</title>
+  <meta name="description" content="Manage your CoHub workspace reservations, check invoice billing records, view admin revenue charts, and register for incubator events.">
+  
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <link rel="stylesheet" href="../assets/css/style.css">
+  <link rel="stylesheet" href="../assets/css/dark-mode.css">
+  <link rel="stylesheet" href="../assets/css/rtl.css">
+  
+  <style>
+    /* Specific CSS override for dashboard layout to support modular panels */
+    .dashboard-panel {
+      display: none;
+    }
+    .dashboard-panel.active-tab {
+      display: block;
+      animation: fadeIn var(--transition-normal);
+    }
+  </style>
+</head>
+<body>
+
+  <!-- --- ACCESSIBILITY SKIP LINK --- -->
+  <a href="#main-dashboard-content" class="sr-only">Skip to main console content</a>
+
+  <!-- --- HEADER NAVBAR --- -->
+  <header class="navbar">
+    <div class="container navbar-container">
+      <a href="index.html" class="logo-link" aria-label="CoHub Home">
+        <div class="logo-icon" aria-hidden="true">C</div>
+        <span>CoHub Portal</span>
+      </a>
+      
+      <!-- Top Action buttons -->
+      <div class="nav-actions">
+        <!-- Mobile sidebar toggle button (visible on tablet/mobile only) -->
+        <button class="dash-sidebar-toggle mobile-toggle" id="dash-sidebar-btn" aria-label="Toggle sidebar navigation" title="Menu" aria-expanded="false" aria-controls="dashboard-sidebar">
+          <i class="fas fa-bars" aria-hidden="true"></i>
+        </button>
+
+        <!-- Hidden role switcher so dashboard.js parses query params without DOM errors -->
+        <div style="display: none;">
+          <select id="dashboard-role-select">
+            <option value="user">Member (User)</option>
+            <option value="admin">Incubator Admin</option>
+          </select>
+        </div>
+
+        <button class="theme-toggle-btn" aria-label="Toggle dark mode" title="Switch Theme">
+          <i class="fas fa-moon" aria-hidden="true"></i>
+        </button>
+        <button class="lang-toggle-btn" aria-label="Toggle language direction" title="Switch Language/RTL">
+          <i class="fas fa-globe" aria-hidden="true"></i>
+        </button>
+        <a href="index.html" class="btn btn-sm btn-outline"><i class="fas fa-right-from-bracket"></i> Logout</a>
+      </div>
+    </div>
+  </header>
+
+  <!-- Mobile sidebar overlay backdrop -->
+  <div class="dash-sidebar-overlay" id="dash-sidebar-overlay" aria-hidden="true"></div>
+
+  <!-- --- DASHBOARD LAYOUT SYSTEM --- -->
+  <div class="dashboard-layout" id="dashboard-wrapper">
+    
+    <!-- LEFT SIDEBAR -->
+    <aside class="sidebar" id="dashboard-sidebar" aria-label="Dashboard Sidebar Navigation">
+      
+      <div class="sidebar-nav">
+        <!-- USER SIDEBAR NAVIGATION -->
+        <div class="dashboard-user-view">
+          <span style="font-size: 0.75rem; text-transform: uppercase; font-weight: 700; color: var(--text-muted); padding: 0 16px; display: block; margin-bottom: 8px;">Member Workspace</span>
+          <a href="#" class="sidebar-link active" data-dash-panel="user-overview">
+            <i class="fas fa-chart-line"></i> Overview
+          </a>
+          <a href="#" class="sidebar-link" data-dash-panel="user-bookings">
+            <i class="fas fa-calendar-check"></i> My Bookings
+          </a>
+          <a href="#" class="sidebar-link" data-dash-panel="user-invoices">
+            <i class="fas fa-receipt"></i> Invoices & Fees
+          </a>
+          <a href="#" class="sidebar-link" data-dash-panel="user-profile">
+            <i class="fas fa-user-gear"></i> Settings
+          </a>
+        </div>
+
+        <!-- ADMIN SIDEBAR NAVIGATION -->
+        <div class="dashboard-admin-view" style="display: none;">
+          <span style="font-size: 0.75rem; text-transform: uppercase; font-weight: 700; color: var(--text-muted); padding: 0 16px; display: block; margin-bottom: 8px;">Incubator Console</span>
+          <a href="#" class="sidebar-link" data-dash-panel="admin-overview">
+            <i class="fas fa-chart-pie"></i> Analytics Overview
+          </a>
+          <a href="#" class="sidebar-link" data-dash-panel="admin-users">
+            <i class="fas fa-users-viewfinder"></i> User Manager
+          </a>
+          <a href="#" class="sidebar-link" data-dash-panel="admin-bookings">
+            <i class="fas fa-calendar-days"></i> Booking Logs
+          </a>
+          <a href="#" class="sidebar-link" data-dash-panel="admin-settings">
+            <i class="fas fa-sliders"></i> Console Settings
+          </a>
+        </div>
+      </div>
+
+      <!-- BOTTOM PROFILE BLOCK -->
+      <div class="sidebar-user">
+        <img src="https://images.unsplash.com/photo-1472099645785-5658abf4ff4e?auto=format&fit=crop&w=80&q=80" alt="Alex Carter avatar" class="sidebar-avatar">
+        <div class="sidebar-user-info">
+          <span class="sidebar-user-name">Alex Carter</span>
+          <span class="sidebar-user-role" id="sidebar-role-label">Member</span>
+        </div>
+      </div>
+
+    </aside>
+
+    <!-- RIGHT MAIN CONTENT PANEL -->
+    <main class="dashboard-main" id="main-dashboard-content">
+
+      <!-- ================= USER VIEW: OVERVIEW ================= -->
+      <section class="dashboard-panel active-tab" id="user-overview" aria-labelledby="user-ov-heading">
+        <div class="dashboard-header">
+          <div>
+            <h1 id="user-ov-heading">Welcome Back, Alex</h1>
+            <p style="color:var(--text-secondary);">Here is your active workspace schedule for today.</p>
+          </div>
+          <div class="badge badge-success" style="padding:8px 12px; font-weight:600;"><i class="fas fa-circle-check"></i> Dedicated Builder Plan Active</div>
+        </div>
+
+        <!-- Stat Widgets grid -->
+        <div class="widget-grid grid member-stats-grid" style="margin-bottom: var(--spacing-xl);">
+          <div class="widget-card stat-widget widget-col-4">
+            <div class="stat-widget-info">
+              <span class="stat-widget-label">Desk Bookings</span>
+              <span class="stat-widget-value" id="user-total-bookings">3</span>
+              <span class="stat-widget-trend up"><i class="fas fa-chevron-up"></i> Active</span>
+            </div>
+            <div class="stat-widget-icon"><i class="fas fa-desktop"></i></div>
+          </div>
+          <div class="widget-card stat-widget widget-col-4">
+            <div class="stat-widget-info">
+              <span class="stat-widget-label">Meeting Credits</span>
+              <span class="stat-widget-value">5 / 8</span>
+              <span class="stat-widget-trend"><i class="fas fa-circle-info"></i> Resets in 12 days</span>
+            </div>
+            <div class="stat-widget-icon"><i class="fas fa-hourglass-half"></i></div>
+          </div>
+          <div class="widget-card stat-widget widget-col-4">
+            <div class="stat-widget-info">
+              <span class="stat-widget-label">Outstanding Invoices</span>
+              <span class="stat-widget-value">$0.00</span>
+              <span class="stat-widget-trend up" style="color:var(--success);"><i class="fas fa-check"></i> Fully Paid</span>
+            </div>
+            <div class="stat-widget-icon"><i class="fas fa-money-check-dollar"></i></div>
+          </div>
+        </div>
+
+        <div class="widget-grid grid">
+          <!-- Quick booking widget card -->
+          <div class="widget-card widget-col-6">
+            <h2 style="font-size:1.15rem; margin-bottom:var(--spacing-md);">Reserve Workspace Instantly</h2>
+            <form id="dashboard-quick-book">
+              <div class="form-group">
+                <label for="qb-space" class="form-label">Workspace Category</label>
+                <select id="qb-space" class="form-control form-select" required style="padding: 8px 12px;">
+                  <option value="Hot Desk Lounge - Floor 1">Hot Desk Lounge - Floor 1</option>
+                  <option value="Zen Meeting Room Space">Zen Meeting Room Space</option>
+                  <option value="Skype Isolation Booth B">Skype Isolation Booth B</option>
+                </select>
+              </div>
+              <div class="grid grid-cols-2">
+                <div class="form-group">
+                  <label for="qb-date" class="form-label">Reservation Date</label>
+                  <input type="date" id="qb-date" class="form-control" required style="padding: 6px 10px;">
+                </div>
+                <div class="form-group">
+                  <label for="qb-time" class="form-label">Select Timeslot</label>
+                  <select id="qb-time" class="form-control form-select" required style="padding: 6px 10px;">
+                    <option value="09:00 - 13:00">09:00 - 13:00</option>
+                    <option value="13:00 - 17:00">13:00 - 17:00</option>
+                    <option value="09:00 - 17:00">09:00 - 17:00</option>
+                  </select>
+                </div>
+              </div>
+              <button type="submit" class="btn btn-primary" style="width:100%; margin-top:10px;">Submit Reservation</button>
+            </form>
+          </div>
+
+          <!-- Activity Notifications panel -->
+          <div class="widget-card widget-col-6">
+            <h2 style="font-size:1.15rem; margin-bottom:var(--spacing-md); display:flex; justify-content:space-between; align-items:center;">
+              System Notifications
+              <span class="badge badge-danger" id="notification-badge-count" style="display:none; padding:2px 6px;">0</span>
+            </h2>
+            <div class="activity-list" id="dashboard-notifications-list">
+              <!-- Rendered dynamically by script -->
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ================= USER VIEW: MY BOOKINGS ================= -->
+      <section class="dashboard-panel" id="user-bookings" aria-labelledby="user-bk-heading">
+        <div class="dashboard-header">
+          <div>
+            <h1 id="user-bk-heading">My Reservations</h1>
+            <p style="color:var(--text-secondary);">Manage and monitor your upcoming co-working schedules.</p>
+          </div>
+        </div>
+
+        <div class="table-container">
+          <table class="table table-hover">
+            <thead>
+              <tr>
+                <th scope="col">Booking ID</th>
+                <th scope="col">Category</th>
+                <th scope="col">Scheduled Date</th>
+                <th scope="col">Shift Timeslot</th>
+                <th scope="col">Status</th>
+                <th scope="col">Options</th>
+              </tr>
+            </thead>
+            <tbody id="user-bookings-list">
+              <!-- Rendered dynamically by script -->
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- ================= USER VIEW: INVOICES ================= -->
+      <section class="dashboard-panel" id="user-invoices" aria-labelledby="user-inv-heading">
+        <div class="dashboard-header">
+          <div>
+            <h1 id="user-inv-heading">Receipts & Invoices</h1>
+            <p style="color:var(--text-secondary);">Review your transaction logs and subscription records.</p>
+          </div>
+        </div>
+
+        <div class="table-container">
+          <table class="table table-hover">
+            <thead>
+              <tr>
+                <th scope="col">Invoice ID</th>
+                <th scope="col">Membership / Workspace description</th>
+                <th scope="col">Amount</th>
+                <th scope="col">Issued Date</th>
+                <th scope="col">Status</th>
+                <th scope="col">Action</th>
+              </tr>
+            </thead>
+            <tbody id="user-invoices-list">
+              <!-- Rendered dynamically by script -->
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- ================= USER VIEW: SETTINGS ================= -->
+      <section class="dashboard-panel" id="user-profile" aria-labelledby="user-sett-heading">
+        <div class="dashboard-header">
+          <div>
+            <h1 id="user-sett-heading">Profile Configurations</h1>
+            <p style="color:var(--text-secondary);">Update password, email settings, and card details.</p>
+          </div>
+        </div>
+
+        <div class="card card-body" style="max-width: 600px;">
+          <form data-validate>
+            <div class="form-group">
+              <label for="prof-name" class="form-label">Full Name</label>
+              <input type="text" id="prof-name" class="form-control" value="Alex Carter" required>
+              <span class="validation-msg"></span>
+            </div>
+            <div class="form-group">
+              <label for="prof-email" class="form-label">Email Address</label>
+              <input type="email" id="prof-email" class="form-control" value="alex@nova-checkout.io" required>
+              <span class="validation-msg"></span>
+            </div>
+            
+            <hr style="border-color:var(--border-color); margin: var(--spacing-md) 0;">
+            <h3 style="font-size:1.1rem; margin-bottom:var(--spacing-sm);">Change Security Credentials</h3>
+            
+            <div class="form-group">
+              <label for="prof-pass" class="form-label">New Password</label>
+              <input type="password" id="prof-pass" class="form-control" placeholder="••••••••" minlength="8">
+              <span class="validation-msg"></span>
+            </div>
+            
+            <div class="success-message" style="display:none; color:var(--success); font-size:0.875rem; text-align:center; padding:10px 0;">
+              Profile Settings Updated Successfully!
+            </div>
+
+            <button type="submit" class="btn btn-primary" style="margin-top: var(--spacing-sm);">Save Profile Modifications</button>
+          </form>
+        </div>
+      </section>
+
+      <!-- ================= ADMIN VIEW: ANALYTICS OVERVIEW ================= -->
+      <section class="dashboard-panel" id="admin-overview" aria-labelledby="admin-ov-heading">
+        <div class="dashboard-header">
+          <div>
+            <h1 id="admin-ov-heading">Incubator Analytics Console</h1>
+            <p style="color:var(--text-secondary);">Real-time monitoring panel of building occupancy and monthly revenue metrics.</p>
+          </div>
+        </div>
+
+        <!-- Admin metrics widgets -->
+        <div class="widget-grid grid" style="margin-bottom: var(--spacing-xl);">
+          <div class="widget-card stat-widget widget-col-3">
+            <div class="stat-widget-info">
+              <span class="stat-widget-label">Monthly Gross Revenue</span>
+              <span class="stat-widget-value">$42,850</span>
+              <span class="stat-widget-trend up"><i class="fas fa-arrow-trend-up"></i> +12% vs last month</span>
+            </div>
+          </div>
+          <div class="widget-card stat-widget widget-col-3">
+            <div class="stat-widget-info">
+              <span class="stat-widget-label">Total Active Members</span>
+              <span class="stat-widget-value">489</span>
+              <span class="stat-widget-trend up"><i class="fas fa-arrow-trend-up"></i> +8 new signups today</span>
+            </div>
+          </div>
+          <div class="widget-card stat-widget widget-col-3">
+            <div class="stat-widget-info">
+              <span class="stat-widget-label">Average Occupancy</span>
+              <span class="stat-widget-value">82%</span>
+              <span class="stat-widget-trend down" style="color:var(--danger);"><i class="fas fa-arrow-trend-down"></i> -1.5% vs yesterday</span>
+            </div>
+          </div>
+          <div class="widget-card stat-widget widget-col-3">
+            <div class="stat-widget-info">
+              <span class="stat-widget-label">Startup Event RSVPs</span>
+              <span class="stat-widget-value">124</span>
+              <span class="stat-widget-trend up"><i class="fas fa-circle-check"></i> High Engagement</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="widget-grid grid">
+          <!-- Revenue Line Chart Canvas -->
+          <div class="widget-card widget-col-8">
+            <h2 style="font-size:1.15rem; margin-bottom:var(--spacing-xs);">Monthly Revenue Scale Trend</h2>
+            <div class="chart-container">
+              <canvas id="revenueChart" style="width: 100%; height: 100%;"></canvas>
+            </div>
+          </div>
+
+          <!-- Occupancy Donut Chart Canvas -->
+          <div class="widget-card widget-col-4">
+            <h2 style="font-size:1.15rem; margin-bottom:var(--spacing-xs);">Occupancy Distribution</h2>
+            <div class="chart-container">
+              <canvas id="occupancyChart" style="width: 100%; height: 100%;"></canvas>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ================= ADMIN VIEW: USER MANAGER ================= -->
+      <section class="dashboard-panel" id="admin-users" aria-labelledby="admin-us-heading">
+        <div class="dashboard-header">
+          <div>
+            <h1 id="admin-us-heading">Ecosystem Member Manager</h1>
+            <p style="color:var(--text-secondary);">Direct administrative panel for adding and modifying member credentials.</p>
+          </div>
+        </div>
+
+        <div class="table-container">
+          <table class="table table-hover">
+            <thead>
+              <tr>
+                <th scope="col">Member Name</th>
+                <th scope="col">Company / Startup</th>
+                <th scope="col">Membership Category</th>
+                <th scope="col">Join Date</th>
+                <th scope="col">Status</th>
+                <th scope="col">Options</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td data-label="Member Name"><strong>Sarah Jenkins</strong></td>
+                <td data-label="Company / Startup">NovaPay</td>
+                <td data-label="Membership">Startup Incubator</td>
+                <td data-label="Join Date">2024-03-12</td>
+                <td data-label="Status"><span class="badge badge-success">Active</span></td>
+                <td data-label="Options"><button class="btn btn-sm btn-outline">Edit</button></td>
+              </tr>
+              <tr>
+                <td data-label="Member Name"><strong>David Chen</strong></td>
+                <td data-label="Company / Startup">DevFlow AI</td>
+                <td data-label="Membership">Dedicated Builder</td>
+                <td data-label="Join Date">2024-08-01</td>
+                <td data-label="Status"><span class="badge badge-success">Active</span></td>
+                <td data-label="Options"><button class="btn btn-sm btn-outline">Edit</button></td>
+              </tr>
+              <tr>
+                <td data-label="Member Name"><strong>Emma Watson</strong></td>
+                <td data-label="Company / Startup">Freelance</td>
+                <td data-label="Membership">Community Access</td>
+                <td data-label="Join Date">2025-01-15</td>
+                <td data-label="Status"><span class="badge badge-warning">Suspended</span></td>
+                <td data-label="Options"><button class="btn btn-sm btn-outline">Edit</button></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- ================= ADMIN VIEW: BOOKING LOGS ================= -->
+      <section class="dashboard-panel" id="admin-bookings" aria-labelledby="admin-bk-heading">
+        <div class="dashboard-header">
+          <div>
+            <h1 id="admin-bk-heading">Workspace Reservation Logs</h1>
+            <p style="color:var(--text-secondary);">Observe and modify reservations across all building locations.</p>
+          </div>
+        </div>
+
+        <div class="table-container">
+          <table class="table table-hover">
+            <thead>
+              <tr>
+                <th scope="col">ID</th>
+                <th scope="col">Member Name</th>
+                <th scope="col">Workspace Category</th>
+                <th scope="col">Scheduled Date</th>
+                <th scope="col">Shift Timeslot</th>
+                <th scope="col">Status</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td data-label="ID"><strong>BK-8902</strong></td>
+                <td data-label="Member">Alex Carter</td>
+                <td data-label="Workspace">Private Office A</td>
+                <td data-label="Date">2026-06-01</td>
+                <td data-label="Timeslot">09:00 - 17:00</td>
+                <td data-label="Status"><span class="badge badge-success">Confirmed</span></td>
+              </tr>
+              <tr>
+                <td data-label="ID"><strong>BK-7612</strong></td>
+                <td data-label="Member">Sarah Jenkins</td>
+                <td data-label="Workspace">Boardroom Suite</td>
+                <td data-label="Date">2026-06-02</td>
+                <td data-label="Timeslot">14:00 - 16:00</td>
+                <td data-label="Status"><span class="badge badge-success">Confirmed</span></td>
+              </tr>
+              <tr>
+                <td data-label="ID"><strong>BK-3392</strong></td>
+                <td data-label="Member">Alex Carter</td>
+                <td data-label="Workspace">Hot Desk - Floor 2</td>
+                <td data-label="Date">2026-06-10</td>
+                <td data-label="Timeslot">08:00 - 18:00</td>
+                <td data-label="Status"><span class="badge badge-warning">Pending</span></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- ================= ADMIN VIEW: SETTINGS ================= -->
+      <section class="dashboard-panel" id="admin-settings" aria-labelledby="admin-sett-heading">
+        <div class="dashboard-header">
+          <div>
+            <h1 id="admin-sett-heading">Console Settings & Gateway Controls</h1>
+            <p style="color:var(--text-secondary);">Branding properties, gate lock timing, and billing constants.</p>
+          </div>
+        </div>
+
+        <div class="card card-body" style="max-width: 600px;">
+          <form data-validate>
+            <div class="form-group">
+              <label for="adm-hours" class="form-label">Building Opening Schedule</label>
+              <input type="text" id="adm-hours" class="form-control" value="08:00 - 22:00 (Daily)" required>
+              <span class="validation-msg"></span>
+            </div>
+            
+            <div class="form-group">
+              <label class="form-label">Enable Smart NFC Access Gateways</label>
+              <div style="display:flex; gap: var(--spacing-md); margin-top:5px;">
+                <label style="display:flex; align-items:center; gap:8px;">
+                  <input type="radio" name="nfc-gate" value="true" checked style="width:16px; height:16px;"> Active
+                </label>
+                <label style="display:flex; align-items:center; gap:8px;">
+                  <input type="radio" name="nfc-gate" value="false" style="width:16px; height:16px;"> Bypass Lock
+                </label>
+              </div>
+            </div>
+            
+            <div class="success-message" style="display:none; color:var(--success); font-size:0.875rem; text-align:center; padding:10px 0;">
+              Console Gateway Settings Saved!
+            </div>
+
+            <button type="submit" class="btn btn-primary" style="margin-top:var(--spacing-sm);">Save Console Settings</button>
+          </form>
+        </div>
+      </section>
+
+    </main>
+
+  </div>
+
+  <script src="../assets/js/main.js"></script>
+  <script src="../assets/js/dashboard.js"></script>
+</body>
+</html>

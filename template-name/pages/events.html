@@ -1,0 +1,371 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Networking Events & Workshops | CoHub</title>
+  <meta name="description" content="Register for tech meetups, seed pitch sessions, venture panels, and technical coding workshops hosted at CoHub Incubator halls.">
+  
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <link rel="stylesheet" href="../assets/css/style.css">
+  <link rel="stylesheet" href="../assets/css/dark-mode.css">
+  <link rel="stylesheet" href="../assets/css/rtl.css">
+</head>
+<body>
+
+  <!-- --- ACCESSIBILITY SKIP LINK --- -->
+  <a href="#main-content" class="sr-only">Skip to main content</a>
+
+  <!-- --- HEADER NAVBAR --- -->
+  <header class="navbar">
+    <div class="container navbar-container">
+      <a href="index.html" class="logo-link" aria-label="CoHub Home">
+        <div class="logo-icon" aria-hidden="true">C</div>
+        <span>CoHub</span>
+      </a>
+      <nav aria-label="Main Navigation">
+        <ul class="nav-links" id="nav-links-menu">
+          <li><a href="index.html" class="nav-link">Home</a></li>
+          <li><a href="about.html" class="nav-link">About</a></li>
+          <li><a href="spaces.html" class="nav-link">Spaces</a></li>
+          <li><a href="booking.html" class="nav-link">Book a Space</a></li>
+          <li><a href="events.html" class="nav-link active">Events</a></li>
+          <li><a href="pricing.html" class="nav-link">Pricing</a></li>
+          <li><a href="community.html" class="nav-link">Community</a></li>
+          <li><a href="contact.html" class="nav-link">Contact</a></li>
+        </ul>
+      </nav>
+      <div class="nav-actions">
+        <button class="theme-toggle-btn" aria-label="Toggle dark mode" title="Switch Theme">
+          <i class="fas fa-moon" aria-hidden="true"></i>
+        </button>
+        <button class="lang-toggle-btn" aria-label="Toggle language direction" title="Switch Language/RTL">
+          <i class="fas fa-globe" aria-hidden="true"></i>
+        </button>
+                        <button class="profile-toggle-btn" data-modal-target="portal-modal" aria-label="Open portal gateway" title="Portal Login">
+          <i class="fas fa-user" aria-hidden="true"></i>
+        </button>
+        <button class="mobile-toggle" aria-expanded="false" aria-controls="nav-links-menu" aria-label="Toggle Menu">
+          <i class="fas fa-bars" aria-hidden="true"></i>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- --- MAIN CONTENT --- -->
+  <main id="main-content">
+
+    <!-- Hero Section -->
+    <section class="section-padding" style="background: radial-gradient(circle at bottom left, rgba(79, 70, 229, 0.05), transparent 45%);">
+      <div class="container" style="text-align: center; max-width: 800px;">
+        <span class="section-tag">Incubator Events Calendar</span>
+        <h1 class="hero-title" style="font-size: 3rem; margin-bottom: var(--spacing-sm);">Connect with the Startup Ecosystem</h1>
+        <p class="hero-subtitle" style="margin-left: auto; margin-right: auto;">
+          Accelerate your team's knowledge, find your technical co-founder, or Pitch your product directly to angel funds. Browse our upcoming calendar.
+        </p>
+      </div>
+    </section>
+
+    <!-- Events List & Filtering -->
+    <section class="section-padding" aria-label="Event catalog">
+      <div class="container">
+        
+        <!-- Filter Tabs -->
+        <div class="tabs-nav" style="justify-content: center;" role="tablist">
+          <button class="tab-btn active filter-event-btn" data-category="all" role="tab" aria-selected="true">All Events</button>
+          <button class="tab-btn filter-event-btn" data-category="workshop" role="tab" aria-selected="false">Workshops</button>
+          <button class="tab-btn filter-event-btn" data-category="pitch" role="tab" aria-selected="false">Pitch Sessions</button>
+          <button class="tab-btn filter-event-btn" data-category="meetup" role="tab" aria-selected="false">Tech Meetups</button>
+          <button class="tab-btn filter-event-btn" data-category="networking" role="tab" aria-selected="false">Networking</button>
+        </div>
+
+        <!-- Event cards grid -->
+        <div class="grid grid-cols-3" id="events-grid-wrapper">
+          
+          <!-- Event 1 -->
+          <article class="card card-hover event-card-item" data-event-type="pitch">
+            <div class="card-img-wrapper">
+              <span class="card-tag">Pitch Night</span>
+              <img src="https://images.unsplash.com/photo-1515187029135-18ee286d815b?auto=format&fit=crop&w=500&q=80" srcset="https://images.unsplash.com/photo-1515187029135-18ee286d815b?auto=format&fit=crop&w=300&q=80 300w, https://images.unsplash.com/photo-1515187029135-18ee286d815b?auto=format&fit=crop&w=500&q=80 500w" sizes="(max-width: 639px) 300px, 500px" alt="Audience watching a presentation on a stage screen" loading="lazy">
+            </div>
+            <div class="card-body">
+              <div style="font-size: 0.8rem; font-weight: 700; color: var(--primary); text-transform: uppercase; margin-bottom: 4px;">June 05, 2026 @ 18:00</div>
+              <h2 class="card-title" style="font-size: 1.2rem;">Seed Pitch Showcase: AI Cohort</h2>
+              <p class="card-text">Watch 8 early-stage machine learning startups present their seed prototypes to SF angel funds. Followed by happy hour.</p>
+              <button class="btn btn-sm btn-primary rsvp-trigger-btn" data-modal-target="rsvp-modal" data-event-title="Seed Pitch Showcase: AI Cohort">RSVP Free Pass</button>
+            </div>
+          </article>
+
+          <!-- Event 2 -->
+          <article class="card card-hover event-card-item" data-event-type="workshop">
+            <div class="card-img-wrapper">
+              <span class="card-tag">Workshop</span>
+              <img src="https://images.unsplash.com/photo-1531482615713-2afd69097998?auto=format&fit=crop&w=500&q=80" srcset="https://images.unsplash.com/photo-1531482615713-2afd69097998?auto=format&fit=crop&w=300&q=80 300w, https://images.unsplash.com/photo-1531482615713-2afd69097998?auto=format&fit=crop&w=500&q=80 500w" sizes="(max-width: 639px) 300px, 500px" alt="Instructors working with students around computer desks" loading="lazy">
+            </div>
+            <div class="card-body">
+              <div style="font-size: 0.8rem; font-weight: 700; color: var(--primary); text-transform: uppercase; margin-bottom: 4px;">June 09, 2026 @ 10:00</div>
+              <h2 class="card-title" style="font-size: 1.2rem;">Mastering Next.js 16 & Server Actions</h2>
+              <p class="card-text">A hands-on coding workshop on optimizing react applications for server-side execution. Hosted by Vercel ambassadors.</p>
+              <button class="btn btn-sm btn-primary rsvp-trigger-btn" data-modal-target="rsvp-modal" data-event-title="Mastering Next.js 16 & Server Actions">RSVP Free Pass</button>
+            </div>
+          </article>
+
+          <!-- Event 3 -->
+          <article class="card card-hover event-card-item" data-event-type="meetup">
+            <div class="card-img-wrapper">
+              <span class="card-tag">Tech Meetup</span>
+              <img src="https://images.unsplash.com/photo-1540575467063-178a50c2df87?auto=format&fit=crop&w=500&q=80" srcset="https://images.unsplash.com/photo-1540575467063-178a50c2df87?auto=format&fit=crop&w=300&q=80 300w, https://images.unsplash.com/photo-1540575467063-178a50c2df87?auto=format&fit=crop&w=500&q=80 500w" sizes="(max-width: 639px) 300px, 500px" alt="People sitting in amphitheater watching conference slides" loading="lazy">
+            </div>
+            <div class="card-body">
+              <div style="font-size: 0.8rem; font-weight: 700; color: var(--primary); text-transform: uppercase; margin-bottom: 4px;">June 14, 2026 @ 19:00</div>
+              <h2 class="card-title" style="font-size: 1.2rem;">Rust Builders Seattle Assembly</h2>
+              <p class="card-text">Monthly meeting for low-level system programmers. Discussing cargo workspace dependencies and safety configurations.</p>
+              <button class="btn btn-sm btn-primary rsvp-trigger-btn" data-modal-target="rsvp-modal" data-event-title="Rust Builders Seattle Assembly">RSVP Free Pass</button>
+            </div>
+          </article>
+
+          <!-- Event 4 -->
+          <article class="card card-hover event-card-item" data-event-type="networking">
+            <div class="card-img-wrapper">
+              <span class="card-tag">Networking</span>
+              <img src="https://images.unsplash.com/photo-1511578314322-379afb476865?auto=format&fit=crop&w=500&q=80" srcset="https://images.unsplash.com/photo-1511578314322-379afb476865?auto=format&fit=crop&w=300&q=80 300w, https://images.unsplash.com/photo-1511578314322-379afb476865?auto=format&fit=crop&w=500&q=80 500w" sizes="(max-width: 639px) 300px, 500px" alt="Group of people talking inside beautiful glass hall" loading="lazy">
+            </div>
+            <div class="card-body">
+              <div style="font-size: 0.8rem; font-weight: 700; color: var(--primary); text-transform: uppercase; margin-bottom: 4px;">June 20, 2026 @ 17:00</div>
+              <h2 class="card-title" style="font-size: 1.2rem;">Founders & Funders Rooftop Mixer</h2>
+              <p class="card-text">Connect with active venture funds, software engineers, and digital marketing leaders over custom cocktail layouts.</p>
+              <button class="btn btn-sm btn-primary rsvp-trigger-btn" data-modal-target="rsvp-modal" data-event-title="Founders & Funders Rooftop Mixer">RSVP Free Pass</button>
+            </div>
+          </article>
+
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- --- RSVP REGISTRATION MODAL --- -->
+  <div class="modal" id="rsvp-modal" role="dialog" aria-modal="true" aria-labelledby="rsvp-modal-title">
+    <div class="modal-backdrop"></div>
+    <div class="modal-content">
+      <div class="modal-header">
+        <h2 id="rsvp-modal-title" style="font-size: 1.25rem;">Event Seat Registration</h2>
+        <button class="modal-close" data-modal-close aria-label="Close modal">&times;</button>
+      </div>
+      <form id="events-rsvp-form" data-validate>
+        <div class="modal-body">
+          <div style="background-color: var(--primary-light); padding: var(--spacing-sm) var(--spacing-md); border-radius: var(--radius-md); margin-bottom: var(--spacing-md);">
+            <span style="font-size: 0.8rem; color: var(--primary); font-weight: 700;">Selected Event:</span>
+            <div id="rsvp-modal-event-name" style="font-weight: 600; font-size: 0.95rem; color: var(--text-primary);">None</div>
+          </div>
+          
+          <div class="form-group">
+            <label for="rsvp-name" class="form-label">Full Name</label>
+            <input type="text" id="rsvp-name" class="form-control" required placeholder="Jane Doe">
+            <span class="validation-msg"></span>
+          </div>
+
+          <div class="form-group">
+            <label for="rsvp-email" class="form-label">Work Email</label>
+            <input type="email" id="rsvp-email" class="form-control" required placeholder="jane@innovate.co">
+            <span class="validation-msg"></span>
+          </div>
+          
+          <div class="success-message" style="display:none; color:var(--success); font-size:0.875rem; text-align:center; padding:10px 0;">
+            <i class="fas fa-check-circle"></i> RSVP Confirmed! Ticket sent via email.
+          </div>
+        </div>
+        <div class="modal-footer">
+          <button type="button" class="btn btn-outline" data-modal-close>Cancel</button>
+          <button type="submit" class="btn btn-primary">Claim Ticket</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- --- FOOTER LAYOUT --- -->
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-logo">
+          <a href="index.html" class="footer-logo-text">CoHub</a>
+          <p>Premium flexible workspace and incubators for SaaS developers, scaling startups, and remote teams.</p>
+          <div style="display: flex; gap: var(--spacing-md); font-size: 1.2rem;">
+            <a href="#" aria-label="Twitter"><i class="fab fa-twitter"></i></a>
+            <a href="#" aria-label="Github"><i class="fab fa-github"></i></a>
+            <a href="#" aria-label="Linkedin"><i class="fab fa-linkedin"></i></a>
+          </div>
+        </div>
+        <div>
+          <h4 style="margin-bottom: var(--spacing-md);">Workspace</h4>
+          <ul class="footer-links">
+            <li><a href="spaces.html">Hot Desks</a></li>
+            <li><a href="spaces.html">Dedicated Offices</a></li>
+            <li><a href="spaces.html">Meeting Spaces</a></li>
+            <li><a href="booking.html">Instant Booking</a></li>
+          </ul>
+        </div>
+        <div>
+          <h4 style="margin-bottom: var(--spacing-md);">Ecosystem</h4>
+          <ul class="footer-links">
+            <li><a href="community.html">Member Startups</a></li>
+            <li><a href="events.html">Networking Events</a></li>
+            <li><a href="pricing.html">Membership Plans</a></li>
+            <li><a href="faq.html">Support FAQ</a></li>
+          </ul>
+        </div>
+        <div>
+          <h4 style="margin-bottom: var(--spacing-md);">Resources</h4>
+          <ul class="footer-links">
+            <li><a href="blog.html">Business Insights</a></li>
+            <li><a href="about.html">About Team</a></li>
+            <li><a href="contact.html">Contact Us</a></li>
+            <li><a href="coming-soon.html">Launching Soon</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <p>&copy; 2026 CoHub Inc. All rights reserved. | <a href="https://www.abhivorn.com/" target="_blank" class="footer-developed-link">Developed by Abhivorn Technologies</a></p>
+        <div style="display: flex; gap: var(--spacing-md);">
+          <a href="404.html" style="font-size: 0.85rem;">Privacy Policy</a>
+          <a href="404.html" style="font-size: 0.85rem;">Terms of Service</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <script src="../assets/js/main.js"></script>
+  
+  <!-- Interactive RSVP trigger & filter script -->
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      // 1. Modal trigger data passing
+      const rsvpTriggers = document.querySelectorAll('.rsvp-trigger-btn');
+      const rsvpModalLabel = document.getElementById('rsvp-modal-event-name');
+      
+      rsvpTriggers.forEach(btn => {
+        btn.addEventListener('click', () => {
+          const eventTitle = btn.getAttribute('data-event-title');
+          if (rsvpModalLabel) rsvpModalLabel.innerText = eventTitle;
+        });
+      });
+
+      // 2. Tab Filtering logic
+      const filterBtns = document.querySelectorAll('.filter-event-btn');
+      const cards = document.querySelectorAll('.event-card-item');
+
+      filterBtns.forEach(btn => {
+        btn.addEventListener('click', () => {
+          // Remove active states
+          filterBtns.forEach(b => {
+            b.classList.remove('active');
+            b.setAttribute('aria-selected', 'false');
+          });
+          btn.classList.add('active');
+          btn.setAttribute('aria-selected', 'true');
+
+          const category = btn.getAttribute('data-category');
+
+          cards.forEach(card => {
+            const cardType = card.getAttribute('data-event-type');
+            if (category === 'all' || cardType === category) {
+              card.style.display = 'block';
+            } else {
+              card.style.display = 'none';
+            }
+          });
+        });
+      });
+      
+      // RSVP submit simulation
+      const rsvpForm = document.getElementById('events-rsvp-form');
+      rsvpForm.addEventListener('submit', (e) => {
+        e.preventDefault();
+        const success = rsvpForm.querySelector('.success-message');
+        if (success) {
+          success.style.display = 'block';
+          setTimeout(() => {
+            success.style.display = 'none';
+            document.querySelector('[data-modal-close]').click();
+            rsvpForm.reset();
+          }, 2000);
+        }
+      });
+    });
+  </script>
+  <!-- --- PORTAL LOGIN MODAL --- -->
+  <div class="modal" id="portal-modal" role="dialog" aria-modal="true" aria-labelledby="portal-modal-title">
+    <div class="modal-backdrop"></div>
+    <div class="modal-content" style="max-width: 420px; padding: var(--spacing-xl); position: relative; border-radius: var(--radius-xl);">
+      <button class="modal-close" data-modal-close aria-label="Close modal" style="position: absolute; top: 16px; right: 16px;">&times;</button>
+      
+      <div style="text-align: center; margin-bottom: var(--spacing-lg);">
+        <div style="width: 50px; height: 50px; border-radius: var(--radius-md); background: linear-gradient(135deg, var(--primary), var(--accent)); color: #FFF; display: inline-flex; align-items: center; justify-content: center; font-size: 1.5rem; font-weight: 800; margin-bottom: var(--spacing-sm);">C</div>
+        <h2 id="portal-modal-title" style="font-size: 1.5rem; font-weight: 700;">Welcome to CoHub Portal</h2>
+        <p style="color: var(--text-secondary); font-size: 0.875rem;">Log in to access your co-working space dashboard.</p>
+      </div>
+
+      <form id="portal-login-form" onsubmit="event.preventDefault();">
+        <div class="form-group" style="margin-bottom: var(--spacing-md);">
+          <label for="login-email" class="form-label">Email Address</label>
+          <div style="position: relative; display: flex; align-items: center;">
+            <input type="email" id="login-email" class="form-control" required placeholder="name@company.com" style="width: 100%; padding-left: 2.5rem; height: 44px;">
+            <i class="far fa-envelope" style="position: absolute; left: 12px; color: var(--text-muted);"></i>
+          </div>
+        </div>
+
+        <div class="form-group" style="margin-bottom: var(--spacing-md);">
+          <label for="login-password" class="form-label">Password</label>
+          <div style="position: relative; display: flex; align-items: center;">
+            <input type="password" id="login-password" class="form-control" required placeholder="••••••••" style="width: 100%; padding-left: 2.5rem; height: 44px;">
+            <i class="far fa-lock" style="position: absolute; left: 12px; color: var(--text-muted);"></i>
+          </div>
+        </div>
+
+        <div style="display: flex; justify-content: space-between; align-items: center; font-size: 0.85rem; margin-bottom: var(--spacing-lg);">
+          <label style="display: flex; align-items: center; gap: 6px; cursor: pointer; color: var(--text-secondary);">
+            <input type="checkbox" style="width: 16px; height: 16px;"> Remember me
+          </label>
+          <a href="#" style="color: var(--primary); font-weight: 500;">Forgot Password?</a>
+        </div>
+
+        <div style="display: flex; flex-direction: column; gap: var(--spacing-sm);">
+          <button type="button" id="login-btn-user" onclick="triggerPortalLogin('user')" class="btn btn-primary" style="width: 100%; justify-content: center; height: 44px;">
+            <i class="fas fa-user" style="margin-right: 8px;"></i> Log In as Member
+          </button>
+          <button type="button" id="login-btn-admin" onclick="triggerPortalLogin('admin')" class="btn btn-outline" style="width: 100%; justify-content: center; height: 44px; border: 1px solid var(--border-color);">
+            <i class="fas fa-user-shield" style="margin-right: 8px;"></i> Log In as Admin
+          </button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <script>
+    if (typeof triggerPortalLogin === 'undefined') {
+      function triggerPortalLogin(role) {
+        const emailInput = document.getElementById('login-email');
+        const passInput = document.getElementById('login-password');
+        if (role === 'admin') {
+          emailInput.value = 'admin@cohub.io';
+          passInput.value = 'admin123';
+        } else {
+          emailInput.value = 'alex@nova-checkout.io';
+          passInput.value = 'alex123';
+        }
+        
+        const btn = document.getElementById(`login-btn-${role}`);
+        btn.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Authenticating...';
+        btn.disabled = true;
+        
+        setTimeout(() => {
+          window.location.href = `dashboard.html?role=${role}`;
+        }, 600);
+      }
+    }
+  </script>
+
+  
+
+</body>
+</html>

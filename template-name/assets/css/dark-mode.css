@@ -1,0 +1,230 @@
+/*
+ * CoHub - Premium Co-Working Space & Business Incubator Template
+ * Dark Mode Overrides
+ * Author: Antigravity AI (Senior Frontend Engineer)
+ */
+
+body.dark-mode {
+  /* Dynamic Background Color Override for Body Gradient */
+  background: var(--bg-gradient) !important;
+  background-attachment: fixed !important;
+  color: #F8FAFC;
+
+  /* Colors variables re-bound */
+  --primary: #A78BFA;
+  --primary-hover: #C084FC;
+  --primary-light: rgba(167, 139, 250, 0.15);
+  --bg-body: #070B19; /* Very Deep Slate Midnight */
+  --bg-gradient: linear-gradient(135deg, #030712 0%, #0B1530 50%, #070B19 100%);
+  --bg-surface: rgba(15, 23, 42, 0.6); /* Translucent Midnight Slate */
+  --bg-surface-hover: rgba(30, 41, 59, 0.75);
+  --border-color: rgba(255, 255, 255, 0.08);
+  --text-primary: #F8FAFC; /* Slate 50 */
+  --text-secondary: #94A3B8; /* Slate 400 */
+  --text-muted: #64748B; /* Slate 500 */
+  --focus-ring: rgba(139, 92, 246, 0.4);
+  
+  --secondary: #F8FAFC;
+  --secondary-hover: #E2E8F0;
+}
+
+/* Adjustments for dark mode elements */
+body.dark-mode img {
+  opacity: 0.85;
+  filter: brightness(0.9) contrast(1.05);
+}
+
+body.dark-mode .logo-icon {
+  background: linear-gradient(135deg, #8B5CF6, var(--accent));
+}
+
+body.dark-mode .btn-outline {
+  border-color: rgba(255, 255, 255, 0.15);
+  color: #F8FAFC;
+}
+body.dark-mode .btn-outline:hover {
+  background-color: rgba(255, 255, 255, 0.08);
+  border-color: rgba(255, 255, 255, 0.3);
+}
+
+body.dark-mode .btn-secondary {
+  background-color: #F8FAFC;
+  color: #0F172A;
+}
+body.dark-mode .btn-secondary:hover {
+  background-color: #E2E8F0;
+  color: #0F172A;
+}
+
+body.dark-mode .btn-primary {
+  background-color: var(--primary) !important;
+  color: #0F172A !important;
+}
+body.dark-mode .btn-primary:hover {
+  background-color: var(--primary-hover) !important;
+  color: #0F172A !important;
+}
+
+/* Frosted Dark Glassmorphic Card overrides */
+body.dark-mode .card {
+  background-color: rgba(15, 23, 42, 0.65) !important;
+  border: 1px solid rgba(255, 255, 255, 0.08) !important;
+  box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.3) !important;
+}
+body.dark-mode .card-hover:hover {
+  background-color: rgba(30, 41, 59, 0.8) !important;
+  border-color: rgba(255, 255, 255, 0.15) !important;
+  box-shadow: 0 12px 40px 0 rgba(0, 0, 0, 0.45) !important;
+}
+body.dark-mode .card-footer {
+  background-color: rgba(15, 23, 42, 0.35) !important;
+  border-top: 1px solid rgba(255, 255, 255, 0.06) !important;
+}
+
+/* Translucent Dark Navbar */
+body.dark-mode .navbar {
+  background-color: rgba(15, 23, 42, 0.5) !important;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08) !important;
+}
+body.dark-mode .nav-link {
+  color: #94A3B8;
+}
+body.dark-mode .nav-link:hover, 
+body.dark-mode .nav-link.active {
+  color: #F8FAFC;
+}
+
+/* Forms in dark mode */
+body.dark-mode .form-control {
+  background-color: rgba(15, 23, 42, 0.5) !important;
+  border-color: rgba(255, 255, 255, 0.08) !important;
+  color: #F8FAFC !important;
+}
+body.dark-mode .form-control:focus {
+  border-color: #8B5CF6 !important;
+  box-shadow: 0 0 0 3px rgba(139, 92, 246, 0.25) !important;
+}
+body.dark-mode .form-select {
+  background-image: url("data:image/svg+xml;utf8,<svg fill='%2394A3B8' height='24' viewBox='0 0 24 24' width='24' xmlns='http://www.w3.org/2000/svg'><path d='M7 10l5 5 5-5z'/></svg>") !important;
+}
+
+/* Table overrides in dark mode */
+body.dark-mode .table-container {
+  background-color: rgba(15, 23, 42, 0.65) !important;
+  border-color: rgba(255, 255, 255, 0.08) !important;
+}
+body.dark-mode .table th {
+  background-color: rgba(15, 23, 42, 0.8) !important;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08) !important;
+  color: #F8FAFC !important;
+}
+body.dark-mode .table td {
+  border-bottom: 1px solid rgba(255, 255, 255, 0.06) !important;
+  color: #94A3B8 !important;
+}
+body.dark-mode .table-hover tr:hover {
+  background-color: rgba(30, 41, 59, 0.5) !important;
+}
+
+/* Accordion overrides in dark mode */
+body.dark-mode .accordion-item {
+  background-color: rgba(15, 23, 42, 0.6) !important;
+  border-color: rgba(255, 255, 255, 0.08) !important;
+}
+body.dark-mode .accordion-header:hover {
+  background-color: rgba(30, 41, 59, 0.7) !important;
+}
+body.dark-mode .accordion-content {
+  color: #94A3B8 !important;
+}
+
+/* Timeline elements in dark mode */
+body.dark-mode .timeline-item {
+  border-left-color: #8B5CF6 !important;
+  border-right-color: #8B5CF6 !important;
+}
+body.dark-mode .timeline-marker {
+  background-color: #8B5CF6 !important;
+  border-color: #070B19 !important;
+}
+
+/* Slider indicators in dark mode */
+body.dark-mode .slider-dot {
+  background-color: rgba(255, 255, 255, 0.15) !important;
+}
+
+/* Map placeholder in dark mode */
+body.dark-mode .map-placeholder {
+  background-color: rgba(15, 23, 42, 0.6) !important;
+  border-color: rgba(255, 255, 255, 0.08) !important;
+}
+body.dark-mode .map-placeholder iframe {
+  filter: invert(90%) hue-rotate(180deg) brightness(95%) contrast(90%);
+}
+
+/* Scrollbars in dark mode */
+body.dark-mode ::-webkit-scrollbar-track {
+  background: #070B19;
+}
+body.dark-mode ::-webkit-scrollbar-thumb {
+  background: #1E293B;
+}
+body.dark-mode ::-webkit-scrollbar-thumb:hover {
+  background: #334155;
+}
+
+/* Dashboard specific elements */
+body.dark-mode .sidebar {
+  background-color: rgba(15, 23, 42, 0.7) !important;
+  border-right-color: rgba(255, 255, 255, 0.08) !important;
+  border-left-color: rgba(255, 255, 255, 0.08) !important;
+}
+body.dark-mode .sidebar-user {
+  border-top-color: rgba(255, 255, 255, 0.08) !important;
+}
+body.dark-mode .sidebar-link:hover, 
+body.dark-mode .sidebar-link.active {
+  background-color: rgba(139, 92, 246, 0.15) !important;
+  color: #A78BFA !important;
+}
+body.dark-mode .widget-card {
+  background-color: rgba(15, 23, 42, 0.65) !important;
+  border-color: rgba(255, 255, 255, 0.08) !important;
+}
+body.dark-mode .stat-widget-icon {
+  background-color: rgba(15, 23, 42, 0.5) !important;
+  color: #A78BFA !important;
+}
+
+/* Footer overrides */
+body.dark-mode .footer {
+  border-top-color: rgba(255, 255, 255, 0.08) !important;
+  background-color: #03050C !important;
+}
+body.dark-mode .footer-bottom {
+  border-top-color: rgba(255, 255, 255, 0.04) !important;
+}
+body.dark-mode .footer-links a {
+  color: #64748B;
+}
+body.dark-mode .footer-links a:hover {
+  color: #F8FAFC;
+}
+
+/* --- FLOATING NAVBAR — DARK MODE --- */
+body.dark-mode .navbar {
+  background-color: rgba(7, 11, 25, 0.78);
+  border-color: rgba(255, 255, 255, 0.08);
+  box-shadow: 0 4px 24px -4px rgba(0, 0, 0, 0.5), 0 0 0 1px rgba(255,255,255,0.06) inset;
+}
+body.dark-mode .navbar.scrolled {
+  background-color: rgba(7, 11, 25, 0.92);
+  box-shadow: 0 8px 32px -6px rgba(0, 0, 0, 0.65), 0 0 0 1px rgba(255,255,255,0.07) inset;
+}
+body.dark-mode .nav-links {
+  background-color: rgba(7, 11, 25, 0.96);
+  border-color: rgba(255, 255, 255, 0.08);
+}
+body.dark-mode .nav-links .nav-link {
+  border-bottom-color: rgba(255, 255, 255, 0.06);
+}

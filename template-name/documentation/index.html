@@ -1,0 +1,219 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>CoHub Documentation & Customization Guide</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <link rel="stylesheet" href="../assets/css/style.css">
+  <style>
+    /* Custom styling for documentation layout */
+    .doc-layout {
+      display: grid;
+      grid-template-columns: 240px 1fr;
+      gap: var(--spacing-2xl);
+      padding: var(--spacing-xl) 0;
+    }
+    @media(max-width:768px){
+      .doc-layout { grid-template-columns: 1fr; }
+      .doc-sidebar { display: none; }
+    }
+    .doc-sidebar {
+      position: sticky;
+      top: 100px;
+      height: fit-content;
+    }
+    .doc-sidebar-list {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+    .doc-sidebar-link {
+      font-weight: 500;
+      color: var(--text-secondary);
+      font-size: 0.95rem;
+    }
+    .doc-sidebar-link:hover {
+      color: var(--primary);
+    }
+    .doc-section {
+      margin-bottom: var(--spacing-2xl);
+      scroll-margin-top: 100px;
+    }
+    .doc-section h2 {
+      font-size: 1.75rem;
+      border-bottom: 2px solid var(--border-color);
+      padding-bottom: 8px;
+      margin-bottom: var(--spacing-md);
+    }
+    .doc-section p {
+      color: var(--text-secondary);
+      margin-bottom: var(--spacing-md);
+    }
+    code {
+      font-family: monospace;
+      background: var(--bg-surface-hover);
+      padding: 2px 6px;
+      border-radius: var(--radius-sm);
+      font-size: 0.9rem;
+    }
+    pre {
+      background: #0F172A;
+      color: #F8FAFC;
+      padding: var(--spacing-md);
+      border-radius: var(--radius-md);
+      overflow-x: auto;
+      margin-bottom: var(--spacing-md);
+      font-family: monospace;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- --- HEADER NAVBAR --- -->
+  <header class="navbar">
+    <div class="container navbar-container">
+      <a href="../pages/index.html" class="logo-link">
+        <div class="logo-icon">C</div>
+        <span>CoHub Docs</span>
+      </a>
+      <a href="../pages/index.html" class="btn btn-sm btn-outline">Back to Website</a>
+    </div>
+  </header>
+
+  <!-- --- DOCS CONTENT --- -->
+  <main class="container doc-layout">
+    
+    <!-- Left Navigation -->
+    <aside class="doc-sidebar" aria-label="Documentation Index">
+      <nav class="doc-sidebar-list">
+        <a href="#install" class="doc-sidebar-link">1. Installation Guide</a>
+        <a href="#customization" class="doc-sidebar-link">2. Customization Guide</a>
+        <a href="#filestructure" class="doc-sidebar-link">3. File Structure</a>
+        <a href="#themecustom" class="doc-sidebar-link">4. Theme Tokens</a>
+        <a href="#credits" class="doc-sidebar-link">5. Third-party Credits</a>
+        <a href="#changelog" class="doc-sidebar-link">6. Changelog</a>
+        <a href="#support" class="doc-sidebar-link">7. Technical Support</a>
+      </nav>
+    </aside>
+
+    <!-- Right Main Sections -->
+    <div class="doc-main-content">
+      
+      <!-- Section 1 -->
+      <section class="doc-section" id="install">
+        <h2>1. Installation Guide</h2>
+        <p>
+          CoHub is a static frontend website template. You do not need to run databases or compilation scripts to deploy the pages.
+        </p>
+        <h3 style="margin-bottom: 6px;">Quick Start Options</h3>
+        <ol style="margin-left: 20px; margin-bottom: var(--spacing-md); display: flex; flex-direction: column; gap: 8px; color: var(--text-secondary);">
+          <li><strong>Direct Browser Load:</strong> Double-click the <code>pages/index.html</code> file to preview the site locally on your drive.</li>
+          <li><strong>Using a local dev server (Recommended):</strong> Run an instant static server to support standard paths and mock email verification handlers:
+            <pre>npx serve ./pages</pre>
+          </li>
+        </ol>
+      </section>
+
+      <!-- Section 2 -->
+      <section class="doc-section" id="customization">
+        <h2>2. Customization Guide</h2>
+        <p>
+          The template uses clean CSS utility definitions. All major overrides should be placed in <code>style.css</code> or custom classes, avoiding inline styles to maintain accessibility.
+        </p>
+        <p>
+          To change standard details, look for the following tags in the HTML:
+        </p>
+        <ul style="margin-left: 20px; color: var(--text-secondary); margin-bottom: var(--spacing-md);">
+          <li><code>data-validate</code>: Add to forms to trigger automated JavaScript client-side validations.</li>
+          <li><code>data-modal-target</code>: Place on click buttons to map to matching modal container IDs.</li>
+          <li><code>data-reveal</code>: Enable scroll reveal entrance animations on specific grids.</li>
+        </ul>
+      </section>
+
+      <!-- Section 3 -->
+      <section class="doc-section" id="filestructure">
+        <h2>3. File Structure Explanation</h2>
+        <p>The files are divided logically into assets, pages, and indexes to allow simple SaaS extensions:</p>
+        <pre>
+assets/
+  ├── css/
+  │    ├── style.css       (Core variables, layout grids, components)
+  │    ├── dark-mode.css   (Slate overrides)
+  │    └── rtl.css         (Mirrored orientations)
+  └── js/
+       ├── main.js         (Theme, lang toggles, validation listeners)
+       └── dashboard.js    (Portal analytics drawing canvas charts)
+pages/
+  ├── index.html           (Homepage showcase)
+  └── ...                  (Standard landing pages)
+        </pre>
+      </section>
+
+      <!-- Section 4 -->
+      <section class="doc-section" id="themecustom">
+        <h2>4. Theme Customization</h2>
+        <p>
+          Modify primary values under the <code>:root</code> block in the top section of <code>style.css</code>. All components inherit color variables dynamically:
+        </p>
+        <pre>
+:root {
+  --primary: #0F172A;        /* Change to alter core theme color */
+  --accent: #8B5CF6;         /* Action indicators and highlight lines */
+  --bg-body: #F8FAFC;        /* Light mode backdrop */
+  --font-sans: 'Inter', ...; /* Core readability fonts */
+}
+        </pre>
+      </section>
+
+      <!-- Section 5 -->
+      <section class="doc-section" id="credits">
+        <h2>5. Third-party Credits</h2>
+        <p>All libraries used in the template are open-source and free for commercial use:</p>
+        <ul style="margin-left: 20px; color: var(--text-secondary); margin-bottom: var(--spacing-md); display: flex; flex-direction: column; gap: 8px;">
+          <li><strong>Typography:</strong> Google Fonts - <a href="https://fonts.google.com/specimen/Inter" target="_blank">Inter</a> and <a href="https://fonts.google.com/specimen/Poppins" target="_blank">Poppins</a>.</li>
+          <li><strong>Icons Pack:</strong> <a href="https://fontawesome.com/" target="_blank">Font Awesome Icons</a>.</li>
+          <li><strong>Visual assets:</strong> Photography mocks retrieved from <a href="https://unsplash.com/" target="_blank">Unsplash</a>.</li>
+        </ul>
+      </section>
+
+      <!-- Section 6 -->
+      <section class="doc-section" id="changelog">
+        <h2>6. Changelog</h2>
+        <p>Latest template releases:</p>
+        <div style="background-color: var(--bg-surface-hover); border-radius: var(--radius-md); padding: var(--spacing-md);">
+          <strong>v1.0.0 (May 2026)</strong>
+          <ul style="margin-left: 20px; margin-top: 6px; font-size: 0.9rem; color: var(--text-secondary);">
+            <li>Initial production-ready template release.</li>
+            <li>Interactive User & Admin dashboards implemented.</li>
+            <li>Light/Dark settings and full RTL mirroring controllers integrated.</li>
+          </ul>
+        </div>
+      </section>
+
+      <!-- Section 7 -->
+      <section class="doc-section" id="support">
+        <h2>7. Technical Support</h2>
+        <p>
+          Need help integration or adjusting billing plugins? Get in touch with our tech desk.
+        </p>
+        <p>
+          Email support at: <a href="mailto:support@cohub-workspaces.com">support@cohub-workspaces.com</a> (Standard response within 12 business hours).
+        </p>
+      </section>
+
+    </div>
+
+  </main>
+
+  <!-- --- FOOTER LAYOUT --- -->
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-bottom">
+        <p>&copy; 2026 CoHub Inc. All rights reserved. Created with accessibility in mind.</p>
+      </div>
+    </div>
+  </footer>
+
+</body>
+</html>

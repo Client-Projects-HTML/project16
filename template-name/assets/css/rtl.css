@@ -1,0 +1,86 @@
+/*
+ * CoHub - Premium Co-Working Space & Business Incubator Template
+ * RTL (Right-to-Left) Stylesheet
+ * Author: Antigravity AI (Senior Frontend Engineer)
+ */
+
+html[dir="rtl"] body {
+  direction: rtl;
+  text-align: right;
+  font-family: 'Inter', 'Cairo', 'Segoe UI', Tahoma, sans-serif;
+}
+
+/* Reverse logo flow */
+html[dir="rtl"] .logo-link {
+  flex-direction: row;
+}
+
+/* Flip margins and paddings for grids & containers */
+html[dir="rtl"] .text-left {
+  text-align: right !important;
+}
+html[dir="rtl"] .text-right {
+  text-align: left !important;
+}
+
+/* Reverse absolute placement of badges/tags */
+html[dir="rtl"] .card-tag {
+  left: auto;
+  right: var(--spacing-md);
+}
+
+
+html[dir="rtl"] .pricing-card.popular h3 {
+  padding-right: 0;
+  padding-left: var(--spacing-sm);
+}
+html[dir="rtl"] .pricing-badge {
+  left: var(--spacing-lg);
+  right: auto;
+}
+
+/* Select icon alignment flip */
+html[dir="rtl"] .form-select {
+  background-position: left 0.75rem center;
+}
+
+/* Dashboard Sidebar Placement Mirroring */
+html[dir="rtl"] .sidebar {
+  border-right: none;
+  border-left: 1px solid var(--border-color);
+}
+
+html[dir="rtl"] .dashboard-layout {
+  flex-direction: row;
+}
+
+/* Table cells alignment */
+html[dir="rtl"] .table th,
+html[dir="rtl"] .table td {
+  text-align: right;
+}
+
+/* Icon transformations for directional elements */
+html[dir="rtl"] .accordion-arrow,
+html[dir="rtl"] .btn i.fa-arrow-right,
+html[dir="rtl"] .btn i.fa-chevron-right {
+  transform: scaleX(-1);
+}
+
+/* Navigation lists */
+html[dir="rtl"] .nav-links {
+  margin-right: auto;
+  margin-left: 0;
+}
+
+/* Timeline specific offsets mirroring */
+html[dir="rtl"] .timeline-item {
+  padding-left: 0;
+  padding-right: var(--spacing-xl);
+  border-left: none;
+  border-right: 2px solid var(--primary);
+}
+html[dir="rtl"] .timeline-item::after {
+  left: auto;
+  right: -9px;
+}

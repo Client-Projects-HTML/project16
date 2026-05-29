@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Page Not Found | CoHub 404 Error</title>
+  <meta name="description" content="The page you are looking for does not exist. Return home or locate your co-working desk allocation.">
+  
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <link rel="stylesheet" href="../assets/css/style.css">
+  <link rel="stylesheet" href="../assets/css/dark-mode.css">
+  <link rel="stylesheet" href="../assets/css/rtl.css">
+</head>
+<body>
+
+  <!-- --- MAIN CONTENT --- -->
+  <main id="main-content" style="display:flex; align-items:center; justify-content:center; min-height:100vh; text-align:center; padding:var(--spacing-lg);">
+    
+    <div class="card card-body" style="max-width:550px; border-color:var(--border-color); box-shadow:var(--shadow-xl); padding:var(--spacing-2xl);">
+      <div style="font-size: 5rem; font-weight:800; line-height:1; background: linear-gradient(135deg, var(--primary), var(--accent)); -webkit-background-clip:text; -webkit-text-fill-color:transparent; margin-bottom:var(--spacing-sm);">
+        404
+      </div>
+      <h1 style="font-size:1.75rem; margin-bottom:var(--spacing-md);">Workspace Allocation Lost</h1>
+      <p style="color:var(--text-secondary); margin-bottom:var(--spacing-xl);">
+        The page you are looking for has been relocated or doesn't exist. Let's redirect you back to active headquarters.
+      </p>
+
+      <!-- Micro interaction: Find a desk game -->
+      <div style="background-color:var(--bg-surface-hover); border-radius:var(--radius-md); padding:var(--spacing-md); margin-bottom:var(--spacing-xl);">
+        <h3 style="font-size:0.9rem; margin-bottom:6px;">Need a temporary desk workspace?</h3>
+        <button id="find-desk-btn" class="btn btn-sm btn-primary">Locate a Free Desk</button>
+        <div id="desk-coordinate-val" style="margin-top:10px; font-weight:700; color:var(--accent); font-family:monospace; font-size:1rem; min-height:24px;"></div>
+      </div>
+
+      <div style="display:flex; justify-content:center; gap:var(--spacing-md);">
+        <a href="index.html" class="btn btn-primary">Return Home</a>
+        <a href="contact.html" class="btn btn-outline">Report Issue</a>
+      </div>
+    </div>
+
+  </main>
+
+  <script src="../assets/js/main.js"></script>
+  
+  <!-- Micro interaction desk coordinate picker -->
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      const btn = document.getElementById('find-desk-btn');
+      const container = document.getElementById('desk-coordinate-val');
+
+      if (btn && container) {
+        btn.addEventListener('click', () => {
+          btn.innerText = 'Locating...';
+          container.innerText = '';
+          
+          setTimeout(() => {
+            const floors = ['Floor 1', 'Floor 2 (Quiet Zone)', 'Floor 4 (Incubator Wing)'];
+            const randomFloor = floors[Math.floor(Math.random() * floors.length)];
+            const randomDeskNum = Math.floor(10 + Math.random() * 90);
+            
+            container.innerText = `Desk Allocated: ${randomFloor} - Zone Desk #${randomDeskNum}`;
+            btn.innerText = 'Relocate Desk';
+            
+            // Trigger a quick notification if dashboard function exists
+            if (window.addNotification) {
+              window.addNotification(`Assigned temporary desk #${randomDeskNum}`, 'now');
+            }
+          }, 600);
+        });
+      }
+    });
+  </script>
+</body>
+</html>
