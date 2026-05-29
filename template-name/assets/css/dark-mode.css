@@ -5,13 +5,13 @@
  */
 
 html.dark-mode {
-  background-color: #030712 !important;
+  background: linear-gradient(to bottom, #030712 0%, #0B1530 50%, #070B19 100%) no-repeat !important;
+  background-color: #070B19 !important; /* fallback matching bottom of gradient */
 }
 
 body.dark-mode {
   /* Dynamic Background Color Override for Body Gradient */
-  background: var(--bg-gradient) !important;
-  background-attachment: fixed !important;
+  background: transparent !important;
   color: #F8FAFC;
 
   /* Colors variables re-bound */
@@ -222,8 +222,11 @@ body.dark-mode .navbar {
   box-shadow: 0 4px 24px -4px rgba(0, 0, 0, 0.5), 0 0 0 1px rgba(255,255,255,0.06) inset;
 }
 body.dark-mode .navbar.scrolled {
-  background-color: rgba(7, 11, 25, 0.92);
-  box-shadow: 0 8px 32px -6px rgba(0, 0, 0, 0.65), 0 0 0 1px rgba(255,255,255,0.07) inset;
+  background-color: rgba(7, 11, 25, 0.92) !important;
+  border-left: none !important;
+  border-right: none !important;
+  border-top: none !important;
+  box-shadow: 0 8px 32px -6px rgba(0, 0, 0, 0.65), 0 0 0 1px rgba(255,255,255,0.07) inset !important;
 }
 body.dark-mode .nav-links {
   background-color: rgba(7, 11, 25, 0.96);
