@@ -4,6 +4,10 @@
  * Author: Antigravity AI (Senior Frontend Engineer)
  */
 
+html.dark-mode {
+  background-color: #030712 !important;
+}
+
 body.dark-mode {
   /* Dynamic Background Color Override for Body Gradient */
   background: var(--bg-gradient) !important;

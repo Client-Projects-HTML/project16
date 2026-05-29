@@ -44,15 +44,18 @@ function initTheme() {
 
   if (savedTheme === 'dark' || (!savedTheme && systemPrefersDark)) {
     body.classList.add('dark-mode');
+    document.documentElement.classList.add('dark-mode');
     updateThemeUI(true);
   } else {
     body.classList.remove('dark-mode');
+    document.documentElement.classList.remove('dark-mode');
     updateThemeUI(false);
   }
 
   themeToggleBtns.forEach(btn => {
     btn.addEventListener('click', () => {
       const isDark = body.classList.toggle('dark-mode');
+      document.documentElement.classList.toggle('dark-mode', isDark);
       localStorage.setItem('theme', isDark ? 'dark' : 'light');
       updateThemeUI(isDark);
     });
